@@ -1,0 +1,3513 @@
+[
+  {
+    "title": "The Vanishing Portrait",
+    "brief": "At 21:10, a guard found the museum's prize portrait missing from the West Gallery. The portrait was last seen at 20:55, and its frame sensor went offline at 21:04. The museum closed at 20:45. Each swipe records a successful passage by the badge holder, and staff badge records have been verified.  Find the suspect whose statement contradicts a West Gallery swipe between 20:55 and 21:04 (inclusive). Submit their name, the swipe ID, and the statement ID.",
+    "location": "West Gallery",
+    "start": "20:55",
+    "end": "21:04",
+    "hints": [
+      "Start with West Gallery swipes during the window in the case file.",
+      "Join access_logs to statements on suspect_id. Compare the swipe time with the statement's start_time and end_time.",
+      "Look for a row where access_logs.location differs from statements.claimed_location. Join suspects to get the name."
+    ],
+    "suspects": [
+      [1, "Mira Shah", "Curator"],
+      [2, "Dev Rao", "Security guard"],
+      [3, "Leena Bose", "Restorer"],
+      [4, "Kabir Sen", "Facilities technician"],
+      [5, "Nisha Das", "Archivist"]
+    ],
+    "access_logs": [
+      [101, 1, "West Gallery", "IN", "20:46"],
+      [102, 1, "West Gallery", "OUT", "20:53"],
+      [103, 2, "Security Office", "IN", "20:56"],
+      [104, 3, "West Gallery", "IN", "20:55"],
+      [105, 3, "West Gallery", "OUT", "20:56"],
+      [106, 4, "West Gallery", "IN", "20:59"],
+      [107, 4, "West Gallery", "OUT", "21:04"],
+      [108, 5, "Archives", "IN", "20:58"],
+      [109, 2, "West Gallery", "IN", "21:10"]
+    ],
+    "statements": [
+      [201, 1, "Curator Office", "20:55", "21:06", "I was in my office the whole time, checking tomorrow’s schedule."],
+      [202, 2, "Security Office", "20:55", "21:07", "I was at the security desk the whole time before my rounds."],
+      [203, 3, "West Gallery", "20:55", "20:56", "I was in the West Gallery checking the frame label. The portrait was still there."],
+      [204, 4, "Workshop", "20:55", "21:08", "I stayed in the workshop the whole time, logging repair parts."],
+      [205, 5, "Archives", "20:58", "21:10", "I was in the archives the whole time, cataloguing donor records."]
+    ],
+    "difficulty": "Beginner",
+    "sequence": 1
+  },
+  {
+    "title": "The Missing Ivory Seal",
+    "difficulty": "Beginner",
+    "sequence": 2,
+    "brief": "The Museum reported that its ivory seal went missing from the West Gallery. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "West Gallery",
+    "start": "09:42",
+    "end": "09:47",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Farah Khan", "Duty officer"],
+      [2, "Priya Rao", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Arun Nair", "Contractor"],
+      [5, "Anika Mehta", "Supervisor"]
+    ],
+    "access_logs": [
+      [201, 3, "Dispatch Office", "IN", "09:41"],
+      [202, 1, "West Gallery", "IN", "09:42"],
+      [203, 4, "Loading Bay", "IN", "09:43"],
+      [204, 3, "West Gallery", "IN", "09:45"],
+      [205, 2, "Security Desk", "OUT", "09:46"],
+      [206, 5, "West Gallery", "OUT", "09:47"],
+      [207, 1, "West Gallery", "OUT", "09:47"],
+      [208, 5, "West Gallery", "IN", "09:48"]
+    ],
+    "statements": [
+      [251, 1, "West Gallery", "09:39", "09:52", "I was in the West Gallery during that period."],
+      [252, 2, "Security Desk", "09:39", "09:52", "I was in the Security Desk during that period."],
+      [253, 3, "Dispatch Office", "09:39", "09:52", "I was in the Dispatch Office during that period."],
+      [254, 4, "Loading Bay", "09:39", "09:52", "I was in the Loading Bay during that period."],
+      [255, 5, "Staff Room", "09:48", "09:52", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Bronze Compass",
+    "difficulty": "Beginner",
+    "sequence": 3,
+    "brief": "The Museum reported that its bronze compass went missing from the West Gallery. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "West Gallery",
+    "start": "10:49",
+    "end": "10:56",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Diya Roy", "Records clerk"],
+      [4, "Arun Nair", "Contractor"],
+      [5, "Vikram Das", "Supervisor"]
+    ],
+    "access_logs": [
+      [301, 5, "Dispatch Office", "IN", "10:48"],
+      [302, 1, "West Gallery", "IN", "10:49"],
+      [303, 5, "West Gallery", "IN", "10:50"],
+      [304, 3, "Loading Bay", "IN", "10:50"],
+      [305, 2, "Security Desk", "OUT", "10:55"],
+      [306, 4, "West Gallery", "OUT", "10:56"],
+      [307, 1, "West Gallery", "OUT", "10:56"],
+      [308, 4, "West Gallery", "IN", "10:57"]
+    ],
+    "statements": [
+      [351, 1, "West Gallery", "10:46", "11:01", "I was in the West Gallery during that period."],
+      [352, 2, "Security Desk", "10:46", "11:01", "I was in the Security Desk during that period."],
+      [353, 3, "Loading Bay", "10:46", "11:01", "I was in the Loading Bay during that period."],
+      [354, 4, "Staff Room", "10:57", "11:01", "I was in the Staff Room during that period."],
+      [355, 5, "Dispatch Office", "10:46", "11:01", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Jade Pendant",
+    "difficulty": "Beginner",
+    "sequence": 4,
+    "brief": "The Museum reported that its jade pendant went missing from the West Gallery. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "West Gallery",
+    "start": "06:53",
+    "end": "07:03",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Anika Mehta", "Duty officer"],
+      [2, "Neil Shah", "Technician"],
+      [3, "Tara Joshi", "Records clerk"],
+      [4, "Maya Iyer", "Contractor"],
+      [5, "Priya Rao", "Supervisor"]
+    ],
+    "access_logs": [
+      [401, 3, "Dispatch Office", "IN", "06:52"],
+      [402, 4, "West Gallery", "IN", "06:53"],
+      [403, 1, "Loading Bay", "IN", "06:54"],
+      [404, 3, "West Gallery", "IN", "07:01"],
+      [405, 5, "Security Desk", "OUT", "07:02"],
+      [406, 2, "West Gallery", "OUT", "07:03"],
+      [407, 4, "West Gallery", "OUT", "07:03"],
+      [408, 2, "West Gallery", "IN", "07:04"]
+    ],
+    "statements": [
+      [451, 1, "Loading Bay", "06:50", "07:08", "I was in the Loading Bay during that period."],
+      [452, 2, "Staff Room", "07:04", "07:08", "I was in the Staff Room during that period."],
+      [453, 3, "Dispatch Office", "06:50", "07:08", "I was in the Dispatch Office during that period."],
+      [454, 4, "West Gallery", "06:50", "07:08", "I was in the West Gallery during that period."],
+      [455, 5, "Security Desk", "06:50", "07:08", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Silver Brooch",
+    "difficulty": "Beginner",
+    "sequence": 5,
+    "brief": "The Museum reported that its silver brooch went missing from the West Gallery. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "West Gallery",
+    "start": "11:19",
+    "end": "11:25",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Arun Nair", "Duty officer"],
+      [2, "Priya Rao", "Technician"],
+      [3, "Anika Mehta", "Records clerk"],
+      [4, "Kavya Bose", "Contractor"],
+      [5, "Tara Joshi", "Supervisor"]
+    ],
+    "access_logs": [
+      [501, 1, "Dispatch Office", "IN", "11:18"],
+      [502, 2, "West Gallery", "IN", "11:19"],
+      [503, 5, "Loading Bay", "IN", "11:20"],
+      [504, 3, "Security Desk", "OUT", "11:24"],
+      [505, 1, "West Gallery", "IN", "11:25"],
+      [506, 4, "West Gallery", "OUT", "11:25"],
+      [507, 2, "West Gallery", "OUT", "11:25"],
+      [508, 4, "West Gallery", "IN", "11:26"]
+    ],
+    "statements": [
+      [551, 1, "Dispatch Office", "11:16", "11:30", "I was in the Dispatch Office during that period."],
+      [552, 2, "West Gallery", "11:16", "11:30", "I was in the West Gallery during that period."],
+      [553, 3, "Security Desk", "11:16", "11:30", "I was in the Security Desk during that period."],
+      [554, 4, "Staff Room", "11:26", "11:30", "I was in the Staff Room during that period."],
+      [555, 5, "Loading Bay", "11:16", "11:30", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Marble Bust",
+    "difficulty": "Beginner",
+    "sequence": 6,
+    "brief": "The Museum reported that its marble bust went missing from the West Gallery. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "West Gallery",
+    "start": "11:43",
+    "end": "11:52",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Priya Rao", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Kavya Bose", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Isha Menon", "Supervisor"]
+    ],
+    "access_logs": [
+      [601, 2, "Dispatch Office", "IN", "11:42"],
+      [602, 5, "West Gallery", "IN", "11:43"],
+      [603, 1, "Loading Bay", "IN", "11:44"],
+      [604, 2, "West Gallery", "IN", "11:47"],
+      [605, 4, "Security Desk", "OUT", "11:51"],
+      [606, 3, "West Gallery", "OUT", "11:52"],
+      [607, 5, "West Gallery", "OUT", "11:52"],
+      [608, 3, "West Gallery", "IN", "11:53"]
+    ],
+    "statements": [
+      [651, 1, "Loading Bay", "11:40", "11:57", "I was in the Loading Bay during that period."],
+      [652, 2, "Dispatch Office", "11:40", "11:57", "I was in the Dispatch Office during that period."],
+      [653, 3, "Staff Room", "11:53", "11:57", "I was in the Staff Room during that period."],
+      [654, 4, "Security Desk", "11:40", "11:57", "I was in the Security Desk during that period."],
+      [655, 5, "West Gallery", "11:40", "11:57", "I was in the West Gallery during that period."]
+    ]
+  },
+  {
+    "title": "The Missing First Edition",
+    "difficulty": "Beginner",
+    "sequence": 7,
+    "brief": "The Library reported that its first edition went missing from the Rare Books Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Rare Books Room",
+    "start": "17:25",
+    "end": "17:32",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Aman Patel", "Duty officer"],
+      [2, "Vikram Das", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Ravi Sen", "Contractor"],
+      [5, "Anika Mehta", "Supervisor"]
+    ],
+    "access_logs": [
+      [701, 2, "Dispatch Office", "IN", "17:24"],
+      [702, 4, "Rare Books Room", "IN", "17:25"],
+      [703, 3, "Loading Bay", "IN", "17:26"],
+      [704, 2, "Rare Books Room", "IN", "17:30"],
+      [705, 5, "Security Desk", "OUT", "17:31"],
+      [706, 1, "Rare Books Room", "OUT", "17:32"],
+      [707, 4, "Rare Books Room", "OUT", "17:32"],
+      [708, 1, "Rare Books Room", "IN", "17:33"]
+    ],
+    "statements": [
+      [751, 1, "Staff Room", "17:33", "17:37", "I was in the Staff Room during that period."],
+      [752, 2, "Dispatch Office", "17:22", "17:37", "I was in the Dispatch Office during that period."],
+      [753, 3, "Loading Bay", "17:22", "17:37", "I was in the Loading Bay during that period."],
+      [754, 4, "Rare Books Room", "17:22", "17:37", "I was in the Rare Books Room during that period."],
+      [755, 5, "Security Desk", "17:22", "17:37", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Reading Diary",
+    "difficulty": "Beginner",
+    "sequence": 8,
+    "brief": "The Library reported that its reading diary went missing from the Rare Books Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Rare Books Room",
+    "start": "11:19",
+    "end": "11:30",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Maya Iyer", "Duty officer"],
+      [2, "Kavya Bose", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Anika Mehta", "Contractor"],
+      [5, "Farah Khan", "Supervisor"]
+    ],
+    "access_logs": [
+      [801, 1, "Dispatch Office", "IN", "11:18"],
+      [802, 4, "Rare Books Room", "IN", "11:19"],
+      [803, 5, "Loading Bay", "IN", "11:20"],
+      [804, 1, "Rare Books Room", "IN", "11:26"],
+      [805, 3, "Security Desk", "OUT", "11:29"],
+      [806, 2, "Rare Books Room", "OUT", "11:30"],
+      [807, 4, "Rare Books Room", "OUT", "11:30"],
+      [808, 2, "Rare Books Room", "IN", "11:31"]
+    ],
+    "statements": [
+      [851, 1, "Dispatch Office", "11:16", "11:35", "I was in the Dispatch Office during that period."],
+      [852, 2, "Staff Room", "11:31", "11:35", "I was in the Staff Room during that period."],
+      [853, 3, "Security Desk", "11:16", "11:35", "I was in the Security Desk during that period."],
+      [854, 4, "Rare Books Room", "11:16", "11:35", "I was in the Rare Books Room during that period."],
+      [855, 5, "Loading Bay", "11:16", "11:35", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Illuminated Map",
+    "difficulty": "Beginner",
+    "sequence": 9,
+    "brief": "The Library reported that its illuminated map went missing from the Rare Books Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Rare Books Room",
+    "start": "20:29",
+    "end": "20:37",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Priya Rao", "Duty officer"],
+      [2, "Anika Mehta", "Technician"],
+      [3, "Aman Patel", "Records clerk"],
+      [4, "Zoya Ali", "Contractor"],
+      [5, "Isha Menon", "Supervisor"]
+    ],
+    "access_logs": [
+      [901, 2, "Dispatch Office", "IN", "20:28"],
+      [902, 4, "Rare Books Room", "IN", "20:29"],
+      [903, 1, "Loading Bay", "IN", "20:30"],
+      [904, 2, "Rare Books Room", "IN", "20:34"],
+      [905, 5, "Security Desk", "OUT", "20:36"],
+      [906, 3, "Rare Books Room", "OUT", "20:37"],
+      [907, 4, "Rare Books Room", "OUT", "20:37"],
+      [908, 3, "Rare Books Room", "IN", "20:38"]
+    ],
+    "statements": [
+      [951, 1, "Loading Bay", "20:26", "20:42", "I was in the Loading Bay during that period."],
+      [952, 2, "Dispatch Office", "20:26", "20:42", "I was in the Dispatch Office during that period."],
+      [953, 3, "Staff Room", "20:38", "20:42", "I was in the Staff Room during that period."],
+      [954, 4, "Rare Books Room", "20:26", "20:42", "I was in the Rare Books Room during that period."],
+      [955, 5, "Security Desk", "20:26", "20:42", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Signed Playbill",
+    "difficulty": "Beginner",
+    "sequence": 10,
+    "brief": "The Library reported that its signed playbill went missing from the Rare Books Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Rare Books Room",
+    "start": "16:57",
+    "end": "17:02",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Neil Shah", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Maya Iyer", "Records clerk"],
+      [4, "Farah Khan", "Contractor"],
+      [5, "Kabir Sethi", "Supervisor"]
+    ],
+    "access_logs": [
+      [1001, 5, "Dispatch Office", "IN", "16:56"],
+      [1002, 2, "Rare Books Room", "IN", "16:57"],
+      [1003, 3, "Loading Bay", "IN", "16:58"],
+      [1004, 5, "Rare Books Room", "IN", "17:00"],
+      [1005, 1, "Security Desk", "OUT", "17:01"],
+      [1006, 4, "Rare Books Room", "OUT", "17:02"],
+      [1007, 2, "Rare Books Room", "OUT", "17:02"],
+      [1008, 4, "Rare Books Room", "IN", "17:03"]
+    ],
+    "statements": [
+      [1051, 1, "Security Desk", "16:54", "17:07", "I was in the Security Desk during that period."],
+      [1052, 2, "Rare Books Room", "16:54", "17:07", "I was in the Rare Books Room during that period."],
+      [1053, 3, "Loading Bay", "16:54", "17:07", "I was in the Loading Bay during that period."],
+      [1054, 4, "Staff Room", "17:03", "17:07", "I was in the Staff Room during that period."],
+      [1055, 5, "Dispatch Office", "16:54", "17:07", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Press Plate",
+    "difficulty": "Beginner",
+    "sequence": 11,
+    "brief": "The Library reported that its press plate went missing from the Rare Books Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Rare Books Room",
+    "start": "14:51",
+    "end": "15:01",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Zoya Ali", "Duty officer"],
+      [2, "Vikram Das", "Technician"],
+      [3, "Farah Khan", "Records clerk"],
+      [4, "Diya Roy", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [1101, 3, "Dispatch Office", "IN", "14:50"],
+      [1102, 2, "Rare Books Room", "IN", "14:51"],
+      [1103, 5, "Loading Bay", "IN", "14:52"],
+      [1104, 3, "Rare Books Room", "IN", "14:55"],
+      [1105, 4, "Security Desk", "OUT", "15:00"],
+      [1106, 1, "Rare Books Room", "OUT", "15:01"],
+      [1107, 2, "Rare Books Room", "OUT", "15:01"],
+      [1108, 1, "Rare Books Room", "IN", "15:02"]
+    ],
+    "statements": [
+      [1151, 1, "Staff Room", "15:02", "15:06", "I was in the Staff Room during that period."],
+      [1152, 2, "Rare Books Room", "14:48", "15:06", "I was in the Rare Books Room during that period."],
+      [1153, 3, "Dispatch Office", "14:48", "15:06", "I was in the Dispatch Office during that period."],
+      [1154, 4, "Security Desk", "14:48", "15:06", "I was in the Security Desk during that period."],
+      [1155, 5, "Loading Bay", "14:48", "15:06", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Velvet Mask",
+    "difficulty": "Beginner",
+    "sequence": 12,
+    "brief": "The Theatre reported that its velvet mask went missing from the Prop Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Prop Room",
+    "start": "14:16",
+    "end": "14:23",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Ravi Sen", "Records clerk"],
+      [4, "Tara Joshi", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [1201, 5, "Dispatch Office", "IN", "14:15"],
+      [1202, 5, "Prop Room", "IN", "14:16"],
+      [1203, 4, "Prop Room", "IN", "14:16"],
+      [1204, 1, "Loading Bay", "IN", "14:17"],
+      [1205, 3, "Security Desk", "OUT", "14:22"],
+      [1206, 2, "Prop Room", "OUT", "14:23"],
+      [1207, 4, "Prop Room", "OUT", "14:23"],
+      [1208, 2, "Prop Room", "IN", "14:24"]
+    ],
+    "statements": [
+      [1251, 1, "Loading Bay", "14:13", "14:28", "I was in the Loading Bay during that period."],
+      [1252, 2, "Staff Room", "14:24", "14:28", "I was in the Staff Room during that period."],
+      [1253, 3, "Security Desk", "14:13", "14:28", "I was in the Security Desk during that period."],
+      [1254, 4, "Prop Room", "14:13", "14:28", "I was in the Prop Room during that period."],
+      [1255, 5, "Dispatch Office", "14:13", "14:28", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Stage Dagger",
+    "difficulty": "Beginner",
+    "sequence": 13,
+    "brief": "The Theatre reported that its stage dagger went missing from the Prop Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Prop Room",
+    "start": "19:41",
+    "end": "19:48",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Farah Khan", "Technician"],
+      [3, "Zoya Ali", "Records clerk"],
+      [4, "Tara Joshi", "Contractor"],
+      [5, "Ravi Sen", "Supervisor"]
+    ],
+    "access_logs": [
+      [1301, 1, "Dispatch Office", "IN", "19:40"],
+      [1302, 3, "Prop Room", "IN", "19:41"],
+      [1303, 4, "Loading Bay", "IN", "19:42"],
+      [1304, 1, "Prop Room", "IN", "19:45"],
+      [1305, 2, "Security Desk", "OUT", "19:47"],
+      [1306, 5, "Prop Room", "OUT", "19:48"],
+      [1307, 3, "Prop Room", "OUT", "19:48"],
+      [1308, 5, "Prop Room", "IN", "19:49"]
+    ],
+    "statements": [
+      [1351, 1, "Dispatch Office", "19:38", "19:53", "I was in the Dispatch Office during that period."],
+      [1352, 2, "Security Desk", "19:38", "19:53", "I was in the Security Desk during that period."],
+      [1353, 3, "Prop Room", "19:38", "19:53", "I was in the Prop Room during that period."],
+      [1354, 4, "Loading Bay", "19:38", "19:53", "I was in the Loading Bay during that period."],
+      [1355, 5, "Staff Room", "19:49", "19:53", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Costume Ledger",
+    "difficulty": "Beginner",
+    "sequence": 14,
+    "brief": "The Theatre reported that its costume ledger went missing from the Prop Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Prop Room",
+    "start": "13:11",
+    "end": "13:18",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Arun Nair", "Duty officer"],
+      [2, "Zoya Ali", "Technician"],
+      [3, "Anika Mehta", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Diya Roy", "Supervisor"]
+    ],
+    "access_logs": [
+      [1401, 3, "Dispatch Office", "IN", "13:10"],
+      [1402, 3, "Prop Room", "IN", "13:11"],
+      [1403, 5, "Prop Room", "IN", "13:11"],
+      [1404, 2, "Loading Bay", "IN", "13:12"],
+      [1405, 4, "Security Desk", "OUT", "13:17"],
+      [1406, 1, "Prop Room", "OUT", "13:18"],
+      [1407, 5, "Prop Room", "OUT", "13:18"],
+      [1408, 1, "Prop Room", "IN", "13:19"]
+    ],
+    "statements": [
+      [1451, 1, "Staff Room", "13:19", "13:23", "I was in the Staff Room during that period."],
+      [1452, 2, "Loading Bay", "13:08", "13:23", "I was in the Loading Bay during that period."],
+      [1453, 3, "Dispatch Office", "13:08", "13:23", "I was in the Dispatch Office during that period."],
+      [1454, 4, "Security Desk", "13:08", "13:23", "I was in the Security Desk during that period."],
+      [1455, 5, "Prop Room", "13:08", "13:23", "I was in the Prop Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Glass Crown",
+    "difficulty": "Beginner",
+    "sequence": 15,
+    "brief": "The Theatre reported that its glass crown went missing from the Prop Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Prop Room",
+    "start": "20:25",
+    "end": "20:36",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Farah Khan", "Duty officer"],
+      [2, "Priya Rao", "Technician"],
+      [3, "Ravi Sen", "Records clerk"],
+      [4, "Neil Shah", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [1501, 4, "Dispatch Office", "IN", "20:24"],
+      [1502, 1, "Prop Room", "IN", "20:25"],
+      [1503, 5, "Loading Bay", "IN", "20:26"],
+      [1504, 4, "Prop Room", "IN", "20:35"],
+      [1505, 3, "Security Desk", "OUT", "20:35"],
+      [1506, 2, "Prop Room", "OUT", "20:36"],
+      [1507, 1, "Prop Room", "OUT", "20:36"],
+      [1508, 2, "Prop Room", "IN", "20:37"]
+    ],
+    "statements": [
+      [1551, 1, "Prop Room", "20:22", "20:41", "I was in the Prop Room during that period."],
+      [1552, 2, "Staff Room", "20:37", "20:41", "I was in the Staff Room during that period."],
+      [1553, 3, "Security Desk", "20:22", "20:41", "I was in the Security Desk during that period."],
+      [1554, 4, "Dispatch Office", "20:22", "20:41", "I was in the Dispatch Office during that period."],
+      [1555, 5, "Loading Bay", "20:22", "20:41", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Cue Book",
+    "difficulty": "Beginner",
+    "sequence": 16,
+    "brief": "The Theatre reported that its cue book went missing from the Prop Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Prop Room",
+    "start": "08:28",
+    "end": "08:40",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Aman Patel", "Duty officer"],
+      [2, "Priya Rao", "Technician"],
+      [3, "Zoya Ali", "Records clerk"],
+      [4, "Diya Roy", "Contractor"],
+      [5, "Tara Joshi", "Supervisor"]
+    ],
+    "access_logs": [
+      [1601, 3, "Dispatch Office", "IN", "08:27"],
+      [1602, 4, "Prop Room", "IN", "08:28"],
+      [1603, 2, "Loading Bay", "IN", "08:29"],
+      [1604, 3, "Prop Room", "IN", "08:31"],
+      [1605, 1, "Security Desk", "OUT", "08:39"],
+      [1606, 5, "Prop Room", "OUT", "08:40"],
+      [1607, 4, "Prop Room", "OUT", "08:40"],
+      [1608, 5, "Prop Room", "IN", "08:41"]
+    ],
+    "statements": [
+      [1651, 1, "Security Desk", "08:25", "08:45", "I was in the Security Desk during that period."],
+      [1652, 2, "Loading Bay", "08:25", "08:45", "I was in the Loading Bay during that period."],
+      [1653, 3, "Dispatch Office", "08:25", "08:45", "I was in the Dispatch Office during that period."],
+      [1654, 4, "Prop Room", "08:25", "08:45", "I was in the Prop Room during that period."],
+      [1655, 5, "Staff Room", "08:41", "08:45", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Orchid Seeds",
+    "difficulty": "Beginner",
+    "sequence": 17,
+    "brief": "The Botanical Garden reported that its orchid seeds went missing from the Seed Vault. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Seed Vault",
+    "start": "09:41",
+    "end": "09:51",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Zoya Ali", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Kabir Sethi", "Records clerk"],
+      [4, "Kavya Bose", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [1701, 1, "Dispatch Office", "IN", "09:40"],
+      [1702, 5, "Seed Vault", "IN", "09:41"],
+      [1703, 4, "Loading Bay", "IN", "09:42"],
+      [1704, 1, "Seed Vault", "IN", "09:49"],
+      [1705, 3, "Security Desk", "OUT", "09:50"],
+      [1706, 2, "Seed Vault", "OUT", "09:51"],
+      [1707, 5, "Seed Vault", "OUT", "09:51"],
+      [1708, 2, "Seed Vault", "IN", "09:52"]
+    ],
+    "statements": [
+      [1751, 1, "Dispatch Office", "09:38", "09:56", "I was in the Dispatch Office during that period."],
+      [1752, 2, "Staff Room", "09:52", "09:56", "I was in the Staff Room during that period."],
+      [1753, 3, "Security Desk", "09:38", "09:56", "I was in the Security Desk during that period."],
+      [1754, 4, "Loading Bay", "09:38", "09:56", "I was in the Loading Bay during that period."],
+      [1755, 5, "Seed Vault", "09:38", "09:56", "I was in the Seed Vault during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Fern Samples",
+    "difficulty": "Beginner",
+    "sequence": 18,
+    "brief": "The Botanical Garden reported that its fern samples went missing from the Seed Vault. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Seed Vault",
+    "start": "06:29",
+    "end": "06:35",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Ravi Sen", "Duty officer"],
+      [2, "Kavya Bose", "Technician"],
+      [3, "Isha Menon", "Records clerk"],
+      [4, "Priya Rao", "Contractor"],
+      [5, "Diya Roy", "Supervisor"]
+    ],
+    "access_logs": [
+      [1801, 4, "Dispatch Office", "IN", "06:28"],
+      [1802, 2, "Seed Vault", "IN", "06:29"],
+      [1803, 3, "Loading Bay", "IN", "06:30"],
+      [1804, 4, "Seed Vault", "IN", "06:34"],
+      [1805, 1, "Security Desk", "OUT", "06:34"],
+      [1806, 5, "Seed Vault", "OUT", "06:35"],
+      [1807, 2, "Seed Vault", "OUT", "06:35"],
+      [1808, 5, "Seed Vault", "IN", "06:36"]
+    ],
+    "statements": [
+      [1851, 1, "Security Desk", "06:26", "06:40", "I was in the Security Desk during that period."],
+      [1852, 2, "Seed Vault", "06:26", "06:40", "I was in the Seed Vault during that period."],
+      [1853, 3, "Loading Bay", "06:26", "06:40", "I was in the Loading Bay during that period."],
+      [1854, 4, "Dispatch Office", "06:26", "06:40", "I was in the Dispatch Office during that period."],
+      [1855, 5, "Staff Room", "06:36", "06:40", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Plant Register",
+    "difficulty": "Beginner",
+    "sequence": 19,
+    "brief": "The Botanical Garden reported that its plant register went missing from the Seed Vault. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Seed Vault",
+    "start": "16:28",
+    "end": "16:35",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Isha Menon", "Duty officer"],
+      [2, "Ravi Sen", "Technician"],
+      [3, "Farah Khan", "Records clerk"],
+      [4, "Arun Nair", "Contractor"],
+      [5, "Tara Joshi", "Supervisor"]
+    ],
+    "access_logs": [
+      [1901, 3, "Dispatch Office", "IN", "16:27"],
+      [1902, 1, "Seed Vault", "IN", "16:28"],
+      [1903, 5, "Loading Bay", "IN", "16:29"],
+      [1904, 3, "Seed Vault", "IN", "16:34"],
+      [1905, 2, "Security Desk", "OUT", "16:34"],
+      [1906, 4, "Seed Vault", "OUT", "16:35"],
+      [1907, 1, "Seed Vault", "OUT", "16:35"],
+      [1908, 4, "Seed Vault", "IN", "16:36"]
+    ],
+    "statements": [
+      [1951, 1, "Seed Vault", "16:25", "16:40", "I was in the Seed Vault during that period."],
+      [1952, 2, "Security Desk", "16:25", "16:40", "I was in the Security Desk during that period."],
+      [1953, 3, "Dispatch Office", "16:25", "16:40", "I was in the Dispatch Office during that period."],
+      [1954, 4, "Staff Room", "16:36", "16:40", "I was in the Staff Room during that period."],
+      [1955, 5, "Loading Bay", "16:25", "16:40", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Seed Cabinet Key",
+    "difficulty": "Beginner",
+    "sequence": 20,
+    "brief": "The Botanical Garden reported that its seed cabinet key went missing from the Seed Vault. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Seed Vault",
+    "start": "07:05",
+    "end": "07:13",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Zoya Ali", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Aman Patel", "Contractor"],
+      [5, "Priya Rao", "Supervisor"]
+    ],
+    "access_logs": [
+      [2001, 4, "Dispatch Office", "IN", "07:04"],
+      [2002, 3, "Seed Vault", "IN", "07:05"],
+      [2003, 2, "Loading Bay", "IN", "07:06"],
+      [2004, 4, "Seed Vault", "IN", "07:10"],
+      [2005, 1, "Security Desk", "OUT", "07:12"],
+      [2006, 5, "Seed Vault", "OUT", "07:13"],
+      [2007, 3, "Seed Vault", "OUT", "07:13"],
+      [2008, 5, "Seed Vault", "IN", "07:14"]
+    ],
+    "statements": [
+      [2051, 1, "Security Desk", "07:02", "07:18", "I was in the Security Desk during that period."],
+      [2052, 2, "Loading Bay", "07:02", "07:18", "I was in the Loading Bay during that period."],
+      [2053, 3, "Seed Vault", "07:02", "07:18", "I was in the Seed Vault during that period."],
+      [2054, 4, "Dispatch Office", "07:02", "07:18", "I was in the Dispatch Office during that period."],
+      [2055, 5, "Staff Room", "07:14", "07:18", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Glasshouse Journal",
+    "difficulty": "Beginner",
+    "sequence": 21,
+    "brief": "The Botanical Garden reported that its glasshouse journal went missing from the Seed Vault. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Seed Vault",
+    "start": "08:01",
+    "end": "08:12",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Zoya Ali", "Duty officer"],
+      [2, "Ravi Sen", "Technician"],
+      [3, "Maya Iyer", "Records clerk"],
+      [4, "Neil Shah", "Contractor"],
+      [5, "Vikram Das", "Supervisor"]
+    ],
+    "access_logs": [
+      [2101, 2, "Dispatch Office", "IN", "08:00"],
+      [2102, 3, "Seed Vault", "IN", "08:01"],
+      [2103, 4, "Loading Bay", "IN", "08:02"],
+      [2104, 2, "Seed Vault", "IN", "08:05"],
+      [2105, 5, "Security Desk", "OUT", "08:11"],
+      [2106, 1, "Seed Vault", "OUT", "08:12"],
+      [2107, 3, "Seed Vault", "OUT", "08:12"],
+      [2108, 1, "Seed Vault", "IN", "08:13"]
+    ],
+    "statements": [
+      [2151, 1, "Staff Room", "08:13", "08:17", "I was in the Staff Room during that period."],
+      [2152, 2, "Dispatch Office", "07:58", "08:17", "I was in the Dispatch Office during that period."],
+      [2153, 3, "Seed Vault", "07:58", "08:17", "I was in the Seed Vault during that period."],
+      [2154, 4, "Loading Bay", "07:58", "08:17", "I was in the Loading Bay during that period."],
+      [2155, 5, "Security Desk", "07:58", "08:17", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Coral Sample",
+    "difficulty": "Beginner",
+    "sequence": 22,
+    "brief": "The Aquarium reported that its coral sample went missing from the Research Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Research Lab",
+    "start": "12:00",
+    "end": "12:06",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Ravi Sen", "Technician"],
+      [3, "Vikram Das", "Records clerk"],
+      [4, "Anika Mehta", "Contractor"],
+      [5, "Diya Roy", "Supervisor"]
+    ],
+    "access_logs": [
+      [2201, 1, "Dispatch Office", "IN", "11:59"],
+      [2202, 3, "Research Lab", "IN", "12:00"],
+      [2203, 4, "Loading Bay", "IN", "12:01"],
+      [2204, 5, "Security Desk", "OUT", "12:05"],
+      [2205, 1, "Research Lab", "IN", "12:06"],
+      [2206, 2, "Research Lab", "OUT", "12:06"],
+      [2207, 3, "Research Lab", "OUT", "12:06"],
+      [2208, 2, "Research Lab", "IN", "12:07"]
+    ],
+    "statements": [
+      [2251, 1, "Dispatch Office", "11:57", "12:11", "I was in the Dispatch Office during that period."],
+      [2252, 2, "Staff Room", "12:07", "12:11", "I was in the Staff Room during that period."],
+      [2253, 3, "Research Lab", "11:57", "12:11", "I was in the Research Lab during that period."],
+      [2254, 4, "Loading Bay", "11:57", "12:11", "I was in the Loading Bay during that period."],
+      [2255, 5, "Security Desk", "11:57", "12:11", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Dive Camera",
+    "difficulty": "Beginner",
+    "sequence": 23,
+    "brief": "The Aquarium reported that its dive camera went missing from the Research Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Research Lab",
+    "start": "10:45",
+    "end": "10:56",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Farah Khan", "Duty officer"],
+      [2, "Diya Roy", "Technician"],
+      [3, "Kabir Sethi", "Records clerk"],
+      [4, "Isha Menon", "Contractor"],
+      [5, "Priya Rao", "Supervisor"]
+    ],
+    "access_logs": [
+      [2301, 1, "Dispatch Office", "IN", "10:44"],
+      [2302, 4, "Research Lab", "IN", "10:45"],
+      [2303, 1, "Research Lab", "IN", "10:46"],
+      [2304, 3, "Loading Bay", "IN", "10:46"],
+      [2305, 2, "Security Desk", "OUT", "10:55"],
+      [2306, 5, "Research Lab", "OUT", "10:56"],
+      [2307, 4, "Research Lab", "OUT", "10:56"],
+      [2308, 5, "Research Lab", "IN", "10:57"]
+    ],
+    "statements": [
+      [2351, 1, "Dispatch Office", "10:42", "11:01", "I was in the Dispatch Office during that period."],
+      [2352, 2, "Security Desk", "10:42", "11:01", "I was in the Security Desk during that period."],
+      [2353, 3, "Loading Bay", "10:42", "11:01", "I was in the Loading Bay during that period."],
+      [2354, 4, "Research Lab", "10:42", "11:01", "I was in the Research Lab during that period."],
+      [2355, 5, "Staff Room", "10:57", "11:01", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Water Test Kit",
+    "difficulty": "Beginner",
+    "sequence": 24,
+    "brief": "The Aquarium reported that its water test kit went missing from the Research Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Research Lab",
+    "start": "20:57",
+    "end": "21:08",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Maya Iyer", "Duty officer"],
+      [2, "Anika Mehta", "Technician"],
+      [3, "Kabir Sethi", "Records clerk"],
+      [4, "Priya Rao", "Contractor"],
+      [5, "Isha Menon", "Supervisor"]
+    ],
+    "access_logs": [
+      [2401, 4, "Dispatch Office", "IN", "20:56"],
+      [2402, 5, "Research Lab", "IN", "20:57"],
+      [2403, 2, "Loading Bay", "IN", "20:58"],
+      [2404, 4, "Research Lab", "IN", "21:00"],
+      [2405, 3, "Security Desk", "OUT", "21:07"],
+      [2406, 1, "Research Lab", "OUT", "21:08"],
+      [2407, 5, "Research Lab", "OUT", "21:08"],
+      [2408, 1, "Research Lab", "IN", "21:09"]
+    ],
+    "statements": [
+      [2451, 1, "Staff Room", "21:09", "21:13", "I was in the Staff Room during that period."],
+      [2452, 2, "Loading Bay", "20:54", "21:13", "I was in the Loading Bay during that period."],
+      [2453, 3, "Security Desk", "20:54", "21:13", "I was in the Security Desk during that period."],
+      [2454, 4, "Dispatch Office", "20:54", "21:13", "I was in the Dispatch Office during that period."],
+      [2455, 5, "Research Lab", "20:54", "21:13", "I was in the Research Lab during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Specimen Tag",
+    "difficulty": "Beginner",
+    "sequence": 25,
+    "brief": "The Aquarium reported that its specimen tag went missing from the Research Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Research Lab",
+    "start": "18:48",
+    "end": "18:55",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Ravi Sen", "Duty officer"],
+      [2, "Kavya Bose", "Technician"],
+      [3, "Arun Nair", "Records clerk"],
+      [4, "Aman Patel", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [2501, 2, "Dispatch Office", "IN", "18:47"],
+      [2502, 1, "Research Lab", "IN", "18:48"],
+      [2503, 5, "Loading Bay", "IN", "18:49"],
+      [2504, 2, "Research Lab", "IN", "18:53"],
+      [2505, 4, "Security Desk", "OUT", "18:54"],
+      [2506, 3, "Research Lab", "OUT", "18:55"],
+      [2507, 1, "Research Lab", "OUT", "18:55"],
+      [2508, 3, "Research Lab", "IN", "18:56"]
+    ],
+    "statements": [
+      [2551, 1, "Research Lab", "18:45", "19:00", "I was in the Research Lab during that period."],
+      [2552, 2, "Dispatch Office", "18:45", "19:00", "I was in the Dispatch Office during that period."],
+      [2553, 3, "Staff Room", "18:56", "19:00", "I was in the Staff Room during that period."],
+      [2554, 4, "Security Desk", "18:45", "19:00", "I was in the Security Desk during that period."],
+      [2555, 5, "Loading Bay", "18:45", "19:00", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Reef Survey",
+    "difficulty": "Beginner",
+    "sequence": 26,
+    "brief": "The Aquarium reported that its reef survey went missing from the Research Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Research Lab",
+    "start": "13:32",
+    "end": "13:37",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Anika Mehta", "Duty officer"],
+      [2, "Maya Iyer", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Vikram Das", "Contractor"],
+      [5, "Farah Khan", "Supervisor"]
+    ],
+    "access_logs": [
+      [2601, 4, "Dispatch Office", "IN", "13:31"],
+      [2602, 4, "Research Lab", "IN", "13:32"],
+      [2603, 5, "Research Lab", "IN", "13:32"],
+      [2604, 2, "Loading Bay", "IN", "13:33"],
+      [2605, 3, "Security Desk", "OUT", "13:36"],
+      [2606, 1, "Research Lab", "OUT", "13:37"],
+      [2607, 5, "Research Lab", "OUT", "13:37"],
+      [2608, 1, "Research Lab", "IN", "13:38"]
+    ],
+    "statements": [
+      [2651, 1, "Staff Room", "13:38", "13:42", "I was in the Staff Room during that period."],
+      [2652, 2, "Loading Bay", "13:29", "13:42", "I was in the Loading Bay during that period."],
+      [2653, 3, "Security Desk", "13:29", "13:42", "I was in the Security Desk during that period."],
+      [2654, 4, "Dispatch Office", "13:29", "13:42", "I was in the Dispatch Office during that period."],
+      [2655, 5, "Research Lab", "13:29", "13:42", "I was in the Research Lab during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Star Chart",
+    "difficulty": "Beginner",
+    "sequence": 27,
+    "brief": "The Observatory reported that its star chart went missing from the Instrument Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Instrument Room",
+    "start": "08:00",
+    "end": "08:10",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Vikram Das", "Technician"],
+      [3, "Aman Patel", "Records clerk"],
+      [4, "Kavya Bose", "Contractor"],
+      [5, "Tara Joshi", "Supervisor"]
+    ],
+    "access_logs": [
+      [2701, 2, "Dispatch Office", "IN", "07:59"],
+      [2702, 1, "Instrument Room", "IN", "08:00"],
+      [2703, 3, "Loading Bay", "IN", "08:01"],
+      [2704, 2, "Instrument Room", "IN", "08:08"],
+      [2705, 5, "Security Desk", "OUT", "08:09"],
+      [2706, 4, "Instrument Room", "OUT", "08:10"],
+      [2707, 1, "Instrument Room", "OUT", "08:10"],
+      [2708, 4, "Instrument Room", "IN", "08:11"]
+    ],
+    "statements": [
+      [2751, 1, "Instrument Room", "07:57", "08:15", "I was in the Instrument Room during that period."],
+      [2752, 2, "Dispatch Office", "07:57", "08:15", "I was in the Dispatch Office during that period."],
+      [2753, 3, "Loading Bay", "07:57", "08:15", "I was in the Loading Bay during that period."],
+      [2754, 4, "Staff Room", "08:11", "08:15", "I was in the Staff Room during that period."],
+      [2755, 5, "Security Desk", "07:57", "08:15", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Lens Case",
+    "difficulty": "Beginner",
+    "sequence": 28,
+    "brief": "The Observatory reported that its lens case went missing from the Instrument Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Instrument Room",
+    "start": "11:13",
+    "end": "11:23",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Diya Roy", "Duty officer"],
+      [2, "Arun Nair", "Technician"],
+      [3, "Tara Joshi", "Records clerk"],
+      [4, "Isha Menon", "Contractor"],
+      [5, "Anika Mehta", "Supervisor"]
+    ],
+    "access_logs": [
+      [2801, 4, "Dispatch Office", "IN", "11:12"],
+      [2802, 1, "Instrument Room", "IN", "11:13"],
+      [2803, 2, "Loading Bay", "IN", "11:14"],
+      [2804, 3, "Security Desk", "OUT", "11:22"],
+      [2805, 4, "Instrument Room", "IN", "11:23"],
+      [2806, 5, "Instrument Room", "OUT", "11:23"],
+      [2807, 1, "Instrument Room", "OUT", "11:23"],
+      [2808, 5, "Instrument Room", "IN", "11:24"]
+    ],
+    "statements": [
+      [2851, 1, "Instrument Room", "11:10", "11:28", "I was in the Instrument Room during that period."],
+      [2852, 2, "Loading Bay", "11:10", "11:28", "I was in the Loading Bay during that period."],
+      [2853, 3, "Security Desk", "11:10", "11:28", "I was in the Security Desk during that period."],
+      [2854, 4, "Dispatch Office", "11:10", "11:28", "I was in the Dispatch Office during that period."],
+      [2855, 5, "Staff Room", "11:24", "11:28", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Transit Clock",
+    "difficulty": "Beginner",
+    "sequence": 29,
+    "brief": "The Observatory reported that its transit clock went missing from the Instrument Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Instrument Room",
+    "start": "15:09",
+    "end": "15:18",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Maya Iyer", "Technician"],
+      [3, "Isha Menon", "Records clerk"],
+      [4, "Ravi Sen", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [2901, 4, "Dispatch Office", "IN", "15:08"],
+      [2902, 1, "Instrument Room", "IN", "15:09"],
+      [2903, 3, "Loading Bay", "IN", "15:10"],
+      [2904, 4, "Instrument Room", "IN", "15:14"],
+      [2905, 5, "Security Desk", "OUT", "15:17"],
+      [2906, 2, "Instrument Room", "OUT", "15:18"],
+      [2907, 1, "Instrument Room", "OUT", "15:18"],
+      [2908, 2, "Instrument Room", "IN", "15:19"]
+    ],
+    "statements": [
+      [2951, 1, "Instrument Room", "15:06", "15:23", "I was in the Instrument Room during that period."],
+      [2952, 2, "Staff Room", "15:19", "15:23", "I was in the Staff Room during that period."],
+      [2953, 3, "Loading Bay", "15:06", "15:23", "I was in the Loading Bay during that period."],
+      [2954, 4, "Dispatch Office", "15:06", "15:23", "I was in the Dispatch Office during that period."],
+      [2955, 5, "Security Desk", "15:06", "15:23", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Telescope Key",
+    "difficulty": "Beginner",
+    "sequence": 30,
+    "brief": "The Observatory reported that its telescope key went missing from the Instrument Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Instrument Room",
+    "start": "16:28",
+    "end": "16:34",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Vikram Das", "Duty officer"],
+      [2, "Ravi Sen", "Technician"],
+      [3, "Aman Patel", "Records clerk"],
+      [4, "Arun Nair", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [3001, 1, "Dispatch Office", "IN", "16:27"],
+      [3002, 5, "Instrument Room", "IN", "16:28"],
+      [3003, 2, "Loading Bay", "IN", "16:29"],
+      [3004, 1, "Instrument Room", "IN", "16:31"],
+      [3005, 3, "Security Desk", "OUT", "16:33"],
+      [3006, 4, "Instrument Room", "OUT", "16:34"],
+      [3007, 5, "Instrument Room", "OUT", "16:34"],
+      [3008, 4, "Instrument Room", "IN", "16:35"]
+    ],
+    "statements": [
+      [3051, 1, "Dispatch Office", "16:25", "16:39", "I was in the Dispatch Office during that period."],
+      [3052, 2, "Loading Bay", "16:25", "16:39", "I was in the Loading Bay during that period."],
+      [3053, 3, "Security Desk", "16:25", "16:39", "I was in the Security Desk during that period."],
+      [3054, 4, "Staff Room", "16:35", "16:39", "I was in the Staff Room during that period."],
+      [3055, 5, "Instrument Room", "16:25", "16:39", "I was in the Instrument Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Flight Recorder",
+    "brief": "At 06:40, an investigator found an aircraft’s flight recorder missing from the Evidence Vault. A scan confirmed it was inside at 06:20, and the vault’s inventory alarm sounded at 06:35. Badge swipes record confirmed passage.\n\nFind the suspect whose statement contradicts an Evidence Vault swipe from 06:20 through 06:35. Submit their name, the swipe ID, and the statement ID.",
+    "location": "Evidence Vault",
+    "start": "06:20",
+    "end": "06:35",
+    "hints": [
+      "Filter the logs to the Evidence Vault and the alarm window.",
+      "Match each swipe to the statement from the same suspect. A swipe outside that statement’s time range proves nothing about the claim.",
+      "One suspect visited the vault before starting a shift elsewhere. Find the in-window swipe that also overlaps a claim of being elsewhere."
+    ],
+    "suspects": [
+      [1, "Asha Menon", "Evidence clerk"],
+      [2, "Rohan Iyer", "Aircraft mechanic"],
+      [3, "Tara Roy", "Investigator"],
+      [4, "Arjun Patel", "Shift supervisor"],
+      [5, "Sana Ali", "Courier"]
+    ],
+    "access_logs": [
+      [301, 1, "Evidence Vault", "IN", "06:21"],
+      [302, 1, "Evidence Vault", "OUT", "06:23"],
+      [303, 2, "Evidence Vault", "IN", "06:25"],
+      [304, 2, "Evidence Vault", "OUT", "06:27"],
+      [305, 2, "Hangar", "IN", "06:30"],
+      [306, 3, "Evidence Vault", "IN", "06:40"],
+      [307, 4, "Dispatch", "IN", "06:22"],
+      [308, 5, "Evidence Vault", "IN", "06:35"]
+    ],
+    "statements": [
+      [401, 1, "Evidence Vault", "06:21", "06:23", "I was checking shelf labels in the vault."],
+      [402, 2, "Hangar", "06:30", "06:45", "I was on shift in the hangar throughout that period."],
+      [403, 3, "Briefing Room", "06:20", "06:38", "I was taking notes at the briefing."],
+      [404, 4, "Dispatch", "06:22", "06:35", "I covered the dispatch desk."],
+      [405, 5, "Loading Dock", "06:20", "06:35", "I never left the loading dock during that interval."]
+    ],
+    "difficulty": "Intermediate",
+    "sequence": 1
+  },
+  {
+    "title": "The Missing Weather Tape",
+    "difficulty": "Intermediate",
+    "sequence": 2,
+    "brief": "The Airfield reported that its weather tape went missing from the Evidence Vault. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Evidence Vault",
+    "start": "12:47",
+    "end": "12:53",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kavya Bose", "Duty officer"],
+      [2, "Vikram Das", "Technician"],
+      [3, "Farah Khan", "Records clerk"],
+      [4, "Ravi Sen", "Contractor"],
+      [5, "Anika Mehta", "Supervisor"]
+    ],
+    "access_logs": [
+      [3201, 3, "Dispatch Office", "IN", "12:46"],
+      [3202, 1, "Evidence Vault", "IN", "12:47"],
+      [3203, 2, "Loading Bay", "IN", "12:48"],
+      [3204, 4, "Security Desk", "OUT", "12:52"],
+      [3205, 3, "Evidence Vault", "IN", "12:53"],
+      [3206, 5, "Evidence Vault", "OUT", "12:53"],
+      [3207, 1, "Evidence Vault", "OUT", "12:53"],
+      [3208, 5, "Evidence Vault", "IN", "12:54"]
+    ],
+    "statements": [
+      [3251, 1, "Evidence Vault", "12:44", "12:58", "I was in the Evidence Vault during that period."],
+      [3252, 2, "Loading Bay", "12:44", "12:58", "I was in the Loading Bay during that period."],
+      [3253, 3, "Dispatch Office", "12:44", "12:58", "I was in the Dispatch Office during that period."],
+      [3254, 4, "Security Desk", "12:44", "12:58", "I was in the Security Desk during that period."],
+      [3255, 5, "Staff Room", "12:54", "12:58", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Hangar Register",
+    "difficulty": "Intermediate",
+    "sequence": 3,
+    "brief": "The Airfield reported that its hangar register went missing from the Evidence Vault. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Evidence Vault",
+    "start": "20:03",
+    "end": "20:15",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Farah Khan", "Duty officer"],
+      [2, "Maya Iyer", "Technician"],
+      [3, "Kavya Bose", "Records clerk"],
+      [4, "Isha Menon", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [3301, 1, "Dispatch Office", "IN", "20:02"],
+      [3302, 2, "Evidence Vault", "IN", "20:03"],
+      [3303, 3, "Loading Bay", "IN", "20:04"],
+      [3304, 1, "Evidence Vault", "IN", "20:06"],
+      [3305, 4, "Security Desk", "OUT", "20:14"],
+      [3306, 5, "Evidence Vault", "OUT", "20:15"],
+      [3307, 2, "Evidence Vault", "OUT", "20:15"],
+      [3308, 5, "Evidence Vault", "IN", "20:16"]
+    ],
+    "statements": [
+      [3351, 1, "Dispatch Office", "20:00", "20:20", "I was in the Dispatch Office during that period."],
+      [3352, 2, "Evidence Vault", "20:00", "20:20", "I was in the Evidence Vault during that period."],
+      [3353, 3, "Loading Bay", "20:00", "20:20", "I was in the Loading Bay during that period."],
+      [3354, 4, "Security Desk", "20:00", "20:20", "I was in the Security Desk during that period."],
+      [3355, 5, "Staff Room", "20:16", "20:20", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Navigation Unit",
+    "difficulty": "Intermediate",
+    "sequence": 4,
+    "brief": "The Airfield reported that its navigation unit went missing from the Evidence Vault. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Evidence Vault",
+    "start": "07:37",
+    "end": "07:45",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Diya Roy", "Duty officer"],
+      [2, "Tara Joshi", "Technician"],
+      [3, "Priya Rao", "Records clerk"],
+      [4, "Aman Patel", "Contractor"],
+      [5, "Isha Menon", "Supervisor"]
+    ],
+    "access_logs": [
+      [3401, 4, "Dispatch Office", "IN", "07:36"],
+      [3402, 1, "Evidence Vault", "IN", "07:37"],
+      [3403, 5, "Loading Bay", "IN", "07:38"],
+      [3404, 4, "Evidence Vault", "IN", "07:43"],
+      [3405, 3, "Security Desk", "OUT", "07:44"],
+      [3406, 2, "Evidence Vault", "OUT", "07:45"],
+      [3407, 1, "Evidence Vault", "OUT", "07:45"],
+      [3408, 2, "Evidence Vault", "IN", "07:46"]
+    ],
+    "statements": [
+      [3451, 1, "Evidence Vault", "07:34", "07:50", "I was in the Evidence Vault during that period."],
+      [3452, 2, "Staff Room", "07:46", "07:50", "I was in the Staff Room during that period."],
+      [3453, 3, "Security Desk", "07:34", "07:50", "I was in the Security Desk during that period."],
+      [3454, 4, "Dispatch Office", "07:34", "07:50", "I was in the Dispatch Office during that period."],
+      [3455, 5, "Loading Bay", "07:34", "07:50", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Inspection Log",
+    "difficulty": "Intermediate",
+    "sequence": 5,
+    "brief": "The Airfield reported that its inspection log went missing from the Evidence Vault. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Evidence Vault",
+    "start": "07:28",
+    "end": "07:34",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Zoya Ali", "Duty officer"],
+      [2, "Anika Mehta", "Technician"],
+      [3, "Priya Rao", "Records clerk"],
+      [4, "Arun Nair", "Contractor"],
+      [5, "Farah Khan", "Supervisor"]
+    ],
+    "access_logs": [
+      [3501, 4, "Dispatch Office", "IN", "07:27"],
+      [3502, 3, "Evidence Vault", "IN", "07:28"],
+      [3503, 2, "Loading Bay", "IN", "07:29"],
+      [3504, 4, "Evidence Vault", "IN", "07:33"],
+      [3505, 1, "Security Desk", "OUT", "07:33"],
+      [3506, 5, "Evidence Vault", "OUT", "07:34"],
+      [3507, 3, "Evidence Vault", "OUT", "07:34"],
+      [3508, 5, "Evidence Vault", "IN", "07:35"]
+    ],
+    "statements": [
+      [3551, 1, "Security Desk", "07:25", "07:39", "I was in the Security Desk during that period."],
+      [3552, 2, "Loading Bay", "07:25", "07:39", "I was in the Loading Bay during that period."],
+      [3553, 3, "Evidence Vault", "07:25", "07:39", "I was in the Evidence Vault during that period."],
+      [3554, 4, "Dispatch Office", "07:25", "07:39", "I was in the Dispatch Office during that period."],
+      [3555, 5, "Staff Room", "07:35", "07:39", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Signal Relay",
+    "difficulty": "Intermediate",
+    "sequence": 6,
+    "brief": "The Rail Depot reported that its signal relay went missing from the Signal Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Signal Room",
+    "start": "10:54",
+    "end": "11:03",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Tara Joshi", "Duty officer"],
+      [2, "Maya Iyer", "Technician"],
+      [3, "Priya Rao", "Records clerk"],
+      [4, "Farah Khan", "Contractor"],
+      [5, "Diya Roy", "Supervisor"]
+    ],
+    "access_logs": [
+      [3601, 2, "Dispatch Office", "IN", "10:53"],
+      [3602, 4, "Signal Room", "IN", "10:54"],
+      [3603, 3, "Loading Bay", "IN", "10:55"],
+      [3604, 2, "Signal Room", "IN", "11:00"],
+      [3605, 5, "Security Desk", "OUT", "11:02"],
+      [3606, 1, "Signal Room", "OUT", "11:03"],
+      [3607, 4, "Signal Room", "OUT", "11:03"],
+      [3608, 1, "Signal Room", "IN", "11:04"]
+    ],
+    "statements": [
+      [3651, 1, "Staff Room", "11:04", "11:08", "I was in the Staff Room during that period."],
+      [3652, 2, "Dispatch Office", "10:51", "11:08", "I was in the Dispatch Office during that period."],
+      [3653, 3, "Loading Bay", "10:51", "11:08", "I was in the Loading Bay during that period."],
+      [3654, 4, "Signal Room", "10:51", "11:08", "I was in the Signal Room during that period."],
+      [3655, 5, "Security Desk", "10:51", "11:08", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Dispatch Tape",
+    "difficulty": "Intermediate",
+    "sequence": 7,
+    "brief": "The Rail Depot reported that its dispatch tape went missing from the Signal Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Signal Room",
+    "start": "15:10",
+    "end": "15:19",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Maya Iyer", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Diya Roy", "Records clerk"],
+      [4, "Priya Rao", "Contractor"],
+      [5, "Farah Khan", "Supervisor"]
+    ],
+    "access_logs": [
+      [3701, 1, "Dispatch Office", "IN", "15:09"],
+      [3702, 2, "Signal Room", "IN", "15:10"],
+      [3703, 3, "Loading Bay", "IN", "15:11"],
+      [3704, 1, "Signal Room", "IN", "15:12"],
+      [3705, 4, "Security Desk", "OUT", "15:18"],
+      [3706, 5, "Signal Room", "OUT", "15:19"],
+      [3707, 2, "Signal Room", "OUT", "15:19"],
+      [3708, 5, "Signal Room", "IN", "15:20"]
+    ],
+    "statements": [
+      [3751, 1, "Dispatch Office", "15:07", "15:24", "I was in the Dispatch Office during that period."],
+      [3752, 2, "Signal Room", "15:07", "15:24", "I was in the Signal Room during that period."],
+      [3753, 3, "Loading Bay", "15:07", "15:24", "I was in the Loading Bay during that period."],
+      [3754, 4, "Security Desk", "15:07", "15:24", "I was in the Security Desk during that period."],
+      [3755, 5, "Staff Room", "15:20", "15:24", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Switching Plan",
+    "difficulty": "Intermediate",
+    "sequence": 8,
+    "brief": "The Rail Depot reported that its switching plan went missing from the Signal Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Signal Room",
+    "start": "09:51",
+    "end": "10:00",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Ravi Sen", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Arun Nair", "Records clerk"],
+      [4, "Anika Mehta", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [3801, 5, "Dispatch Office", "IN", "09:50"],
+      [3802, 1, "Signal Room", "IN", "09:51"],
+      [3803, 3, "Loading Bay", "IN", "09:52"],
+      [3804, 5, "Signal Room", "IN", "09:55"],
+      [3805, 2, "Security Desk", "OUT", "09:59"],
+      [3806, 4, "Signal Room", "OUT", "10:00"],
+      [3807, 1, "Signal Room", "OUT", "10:00"],
+      [3808, 4, "Signal Room", "IN", "10:01"]
+    ],
+    "statements": [
+      [3851, 1, "Signal Room", "09:48", "10:05", "I was in the Signal Room during that period."],
+      [3852, 2, "Security Desk", "09:48", "10:05", "I was in the Security Desk during that period."],
+      [3853, 3, "Loading Bay", "09:48", "10:05", "I was in the Loading Bay during that period."],
+      [3854, 4, "Staff Room", "10:01", "10:05", "I was in the Staff Room during that period."],
+      [3855, 5, "Dispatch Office", "09:48", "10:05", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Station Log",
+    "difficulty": "Intermediate",
+    "sequence": 9,
+    "brief": "The Rail Depot reported that its station log went missing from the Signal Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Signal Room",
+    "start": "08:41",
+    "end": "08:46",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Anika Mehta", "Duty officer"],
+      [2, "Tara Joshi", "Technician"],
+      [3, "Farah Khan", "Records clerk"],
+      [4, "Zoya Ali", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [3901, 4, "Dispatch Office", "IN", "08:40"],
+      [3902, 3, "Signal Room", "IN", "08:41"],
+      [3903, 4, "Signal Room", "IN", "08:42"],
+      [3904, 1, "Loading Bay", "IN", "08:42"],
+      [3905, 5, "Security Desk", "OUT", "08:45"],
+      [3906, 2, "Signal Room", "OUT", "08:46"],
+      [3907, 3, "Signal Room", "OUT", "08:46"],
+      [3908, 2, "Signal Room", "IN", "08:47"]
+    ],
+    "statements": [
+      [3951, 1, "Loading Bay", "08:38", "08:51", "I was in the Loading Bay during that period."],
+      [3952, 2, "Staff Room", "08:47", "08:51", "I was in the Staff Room during that period."],
+      [3953, 3, "Signal Room", "08:38", "08:51", "I was in the Signal Room during that period."],
+      [3954, 4, "Dispatch Office", "08:38", "08:51", "I was in the Dispatch Office during that period."],
+      [3955, 5, "Security Desk", "08:38", "08:51", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Spare Key",
+    "difficulty": "Intermediate",
+    "sequence": 10,
+    "brief": "The Rail Depot reported that its spare key went missing from the Signal Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Signal Room",
+    "start": "20:35",
+    "end": "20:44",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Vikram Das", "Duty officer"],
+      [2, "Priya Rao", "Technician"],
+      [3, "Kavya Bose", "Records clerk"],
+      [4, "Arun Nair", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [4001, 4, "Dispatch Office", "IN", "20:34"],
+      [4002, 3, "Signal Room", "IN", "20:35"],
+      [4003, 2, "Loading Bay", "IN", "20:36"],
+      [4004, 4, "Signal Room", "IN", "20:41"],
+      [4005, 1, "Security Desk", "OUT", "20:43"],
+      [4006, 5, "Signal Room", "OUT", "20:44"],
+      [4007, 3, "Signal Room", "OUT", "20:44"],
+      [4008, 5, "Signal Room", "IN", "20:45"]
+    ],
+    "statements": [
+      [4051, 1, "Security Desk", "20:32", "20:49", "I was in the Security Desk during that period."],
+      [4052, 2, "Loading Bay", "20:32", "20:49", "I was in the Loading Bay during that period."],
+      [4053, 3, "Signal Room", "20:32", "20:49", "I was in the Signal Room during that period."],
+      [4054, 4, "Dispatch Office", "20:32", "20:49", "I was in the Dispatch Office during that period."],
+      [4055, 5, "Staff Room", "20:45", "20:49", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Cargo Seal",
+    "difficulty": "Intermediate",
+    "sequence": 11,
+    "brief": "The Harbor reported that its cargo seal went missing from the Customs Cage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Customs Cage",
+    "start": "20:18",
+    "end": "20:26",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Diya Roy", "Duty officer"],
+      [2, "Anika Mehta", "Technician"],
+      [3, "Isha Menon", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Ravi Sen", "Supervisor"]
+    ],
+    "access_logs": [
+      [4101, 5, "Dispatch Office", "IN", "20:17"],
+      [4102, 4, "Customs Cage", "IN", "20:18"],
+      [4103, 2, "Loading Bay", "IN", "20:19"],
+      [4104, 5, "Customs Cage", "IN", "20:25"],
+      [4105, 1, "Security Desk", "OUT", "20:25"],
+      [4106, 3, "Customs Cage", "OUT", "20:26"],
+      [4107, 4, "Customs Cage", "OUT", "20:26"],
+      [4108, 3, "Customs Cage", "IN", "20:27"]
+    ],
+    "statements": [
+      [4151, 1, "Security Desk", "20:15", "20:31", "I was in the Security Desk during that period."],
+      [4152, 2, "Loading Bay", "20:15", "20:31", "I was in the Loading Bay during that period."],
+      [4153, 3, "Staff Room", "20:27", "20:31", "I was in the Staff Room during that period."],
+      [4154, 4, "Customs Cage", "20:15", "20:31", "I was in the Customs Cage during that period."],
+      [4155, 5, "Dispatch Office", "20:15", "20:31", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Dock Manifest",
+    "difficulty": "Intermediate",
+    "sequence": 12,
+    "brief": "The Harbor reported that its dock manifest went missing from the Customs Cage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Customs Cage",
+    "start": "08:11",
+    "end": "08:19",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kavya Bose", "Duty officer"],
+      [2, "Arun Nair", "Technician"],
+      [3, "Tara Joshi", "Records clerk"],
+      [4, "Farah Khan", "Contractor"],
+      [5, "Anika Mehta", "Supervisor"]
+    ],
+    "access_logs": [
+      [4201, 5, "Dispatch Office", "IN", "08:10"],
+      [4202, 4, "Customs Cage", "IN", "08:11"],
+      [4203, 1, "Loading Bay", "IN", "08:12"],
+      [4204, 5, "Customs Cage", "IN", "08:15"],
+      [4205, 2, "Security Desk", "OUT", "08:18"],
+      [4206, 3, "Customs Cage", "OUT", "08:19"],
+      [4207, 4, "Customs Cage", "OUT", "08:19"],
+      [4208, 3, "Customs Cage", "IN", "08:20"]
+    ],
+    "statements": [
+      [4251, 1, "Loading Bay", "08:08", "08:24", "I was in the Loading Bay during that period."],
+      [4252, 2, "Security Desk", "08:08", "08:24", "I was in the Security Desk during that period."],
+      [4253, 3, "Staff Room", "08:20", "08:24", "I was in the Staff Room during that period."],
+      [4254, 4, "Customs Cage", "08:08", "08:24", "I was in the Customs Cage during that period."],
+      [4255, 5, "Dispatch Office", "08:08", "08:24", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Inspection Camera",
+    "difficulty": "Intermediate",
+    "sequence": 13,
+    "brief": "The Harbor reported that its inspection camera went missing from the Customs Cage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Customs Cage",
+    "start": "08:16",
+    "end": "08:23",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Isha Menon", "Duty officer"],
+      [2, "Priya Rao", "Technician"],
+      [3, "Vikram Das", "Records clerk"],
+      [4, "Arun Nair", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [4301, 5, "Dispatch Office", "IN", "08:15"],
+      [4302, 3, "Customs Cage", "IN", "08:16"],
+      [4303, 2, "Loading Bay", "IN", "08:17"],
+      [4304, 4, "Security Desk", "OUT", "08:22"],
+      [4305, 5, "Customs Cage", "IN", "08:23"],
+      [4306, 1, "Customs Cage", "OUT", "08:23"],
+      [4307, 3, "Customs Cage", "OUT", "08:23"],
+      [4308, 1, "Customs Cage", "IN", "08:24"]
+    ],
+    "statements": [
+      [4351, 1, "Staff Room", "08:24", "08:28", "I was in the Staff Room during that period."],
+      [4352, 2, "Loading Bay", "08:13", "08:28", "I was in the Loading Bay during that period."],
+      [4353, 3, "Customs Cage", "08:13", "08:28", "I was in the Customs Cage during that period."],
+      [4354, 4, "Security Desk", "08:13", "08:28", "I was in the Security Desk during that period."],
+      [4355, 5, "Dispatch Office", "08:13", "08:28", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Berth Register",
+    "difficulty": "Intermediate",
+    "sequence": 14,
+    "brief": "The Harbor reported that its berth register went missing from the Customs Cage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Customs Cage",
+    "start": "17:23",
+    "end": "17:35",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Tara Joshi", "Duty officer"],
+      [2, "Diya Roy", "Technician"],
+      [3, "Isha Menon", "Records clerk"],
+      [4, "Maya Iyer", "Contractor"],
+      [5, "Kabir Sethi", "Supervisor"]
+    ],
+    "access_logs": [
+      [4401, 1, "Dispatch Office", "IN", "17:22"],
+      [4402, 4, "Customs Cage", "IN", "17:23"],
+      [4403, 2, "Loading Bay", "IN", "17:24"],
+      [4404, 1, "Customs Cage", "IN", "17:32"],
+      [4405, 3, "Security Desk", "OUT", "17:34"],
+      [4406, 5, "Customs Cage", "OUT", "17:35"],
+      [4407, 4, "Customs Cage", "OUT", "17:35"],
+      [4408, 5, "Customs Cage", "IN", "17:36"]
+    ],
+    "statements": [
+      [4451, 1, "Dispatch Office", "17:20", "17:40", "I was in the Dispatch Office during that period."],
+      [4452, 2, "Loading Bay", "17:20", "17:40", "I was in the Loading Bay during that period."],
+      [4453, 3, "Security Desk", "17:20", "17:40", "I was in the Security Desk during that period."],
+      [4454, 4, "Customs Cage", "17:20", "17:40", "I was in the Customs Cage during that period."],
+      [4455, 5, "Staff Room", "17:36", "17:40", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Crate Tag",
+    "difficulty": "Intermediate",
+    "sequence": 15,
+    "brief": "The Harbor reported that its crate tag went missing from the Customs Cage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Customs Cage",
+    "start": "19:21",
+    "end": "19:27",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Farah Khan", "Duty officer"],
+      [2, "Tara Joshi", "Technician"],
+      [3, "Arun Nair", "Records clerk"],
+      [4, "Ravi Sen", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [4501, 5, "Dispatch Office", "IN", "19:20"],
+      [4502, 3, "Customs Cage", "IN", "19:21"],
+      [4503, 1, "Loading Bay", "IN", "19:22"],
+      [4504, 5, "Customs Cage", "IN", "19:24"],
+      [4505, 4, "Security Desk", "OUT", "19:26"],
+      [4506, 2, "Customs Cage", "OUT", "19:27"],
+      [4507, 3, "Customs Cage", "OUT", "19:27"],
+      [4508, 2, "Customs Cage", "IN", "19:28"]
+    ],
+    "statements": [
+      [4551, 1, "Loading Bay", "19:18", "19:32", "I was in the Loading Bay during that period."],
+      [4552, 2, "Staff Room", "19:28", "19:32", "I was in the Staff Room during that period."],
+      [4553, 3, "Customs Cage", "19:18", "19:32", "I was in the Customs Cage during that period."],
+      [4554, 4, "Security Desk", "19:18", "19:32", "I was in the Security Desk during that period."],
+      [4555, 5, "Dispatch Office", "19:18", "19:32", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Interview Reel",
+    "difficulty": "Intermediate",
+    "sequence": 16,
+    "brief": "The Broadcast Station reported that its interview reel went missing from the Tape Library. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Tape Library",
+    "start": "09:29",
+    "end": "09:36",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Diya Roy", "Duty officer"],
+      [2, "Anika Mehta", "Technician"],
+      [3, "Zoya Ali", "Records clerk"],
+      [4, "Isha Menon", "Contractor"],
+      [5, "Aman Patel", "Supervisor"]
+    ],
+    "access_logs": [
+      [4601, 3, "Dispatch Office", "IN", "09:28"],
+      [4602, 1, "Tape Library", "IN", "09:29"],
+      [4603, 4, "Loading Bay", "IN", "09:30"],
+      [4604, 3, "Tape Library", "IN", "09:35"],
+      [4605, 5, "Security Desk", "OUT", "09:35"],
+      [4606, 2, "Tape Library", "OUT", "09:36"],
+      [4607, 1, "Tape Library", "OUT", "09:36"],
+      [4608, 2, "Tape Library", "IN", "09:37"]
+    ],
+    "statements": [
+      [4651, 1, "Tape Library", "09:26", "09:41", "I was in the Tape Library during that period."],
+      [4652, 2, "Staff Room", "09:37", "09:41", "I was in the Staff Room during that period."],
+      [4653, 3, "Dispatch Office", "09:26", "09:41", "I was in the Dispatch Office during that period."],
+      [4654, 4, "Loading Bay", "09:26", "09:41", "I was in the Loading Bay during that period."],
+      [4655, 5, "Security Desk", "09:26", "09:41", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Master Tape",
+    "difficulty": "Intermediate",
+    "sequence": 17,
+    "brief": "The Broadcast Station reported that its master tape went missing from the Tape Library. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Tape Library",
+    "start": "15:04",
+    "end": "15:12",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Vikram Das", "Duty officer"],
+      [2, "Tara Joshi", "Technician"],
+      [3, "Priya Rao", "Records clerk"],
+      [4, "Kavya Bose", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [4701, 4, "Dispatch Office", "IN", "15:03"],
+      [4702, 3, "Tape Library", "IN", "15:04"],
+      [4703, 1, "Loading Bay", "IN", "15:05"],
+      [4704, 4, "Tape Library", "IN", "15:06"],
+      [4705, 5, "Security Desk", "OUT", "15:11"],
+      [4706, 2, "Tape Library", "OUT", "15:12"],
+      [4707, 3, "Tape Library", "OUT", "15:12"],
+      [4708, 2, "Tape Library", "IN", "15:13"]
+    ],
+    "statements": [
+      [4751, 1, "Loading Bay", "15:01", "15:17", "I was in the Loading Bay during that period."],
+      [4752, 2, "Staff Room", "15:13", "15:17", "I was in the Staff Room during that period."],
+      [4753, 3, "Tape Library", "15:01", "15:17", "I was in the Tape Library during that period."],
+      [4754, 4, "Dispatch Office", "15:01", "15:17", "I was in the Dispatch Office during that period."],
+      [4755, 5, "Security Desk", "15:01", "15:17", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Program Ledger",
+    "difficulty": "Intermediate",
+    "sequence": 18,
+    "brief": "The Broadcast Station reported that its program ledger went missing from the Tape Library. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Tape Library",
+    "start": "13:25",
+    "end": "13:36",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Maya Iyer", "Duty officer"],
+      [2, "Farah Khan", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Isha Menon", "Contractor"],
+      [5, "Zoya Ali", "Supervisor"]
+    ],
+    "access_logs": [
+      [4801, 2, "Dispatch Office", "IN", "13:24"],
+      [4802, 5, "Tape Library", "IN", "13:25"],
+      [4803, 2, "Tape Library", "IN", "13:26"],
+      [4804, 4, "Loading Bay", "IN", "13:26"],
+      [4805, 1, "Security Desk", "OUT", "13:35"],
+      [4806, 3, "Tape Library", "OUT", "13:36"],
+      [4807, 5, "Tape Library", "OUT", "13:36"],
+      [4808, 3, "Tape Library", "IN", "13:37"]
+    ],
+    "statements": [
+      [4851, 1, "Security Desk", "13:22", "13:41", "I was in the Security Desk during that period."],
+      [4852, 2, "Dispatch Office", "13:22", "13:41", "I was in the Dispatch Office during that period."],
+      [4853, 3, "Staff Room", "13:37", "13:41", "I was in the Staff Room during that period."],
+      [4854, 4, "Loading Bay", "13:22", "13:41", "I was in the Loading Bay during that period."],
+      [4855, 5, "Tape Library", "13:22", "13:41", "I was in the Tape Library during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Studio Key",
+    "difficulty": "Intermediate",
+    "sequence": 19,
+    "brief": "The Broadcast Station reported that its studio key went missing from the Tape Library. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Tape Library",
+    "start": "11:03",
+    "end": "11:14",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Maya Iyer", "Duty officer"],
+      [2, "Tara Joshi", "Technician"],
+      [3, "Anika Mehta", "Records clerk"],
+      [4, "Arun Nair", "Contractor"],
+      [5, "Kabir Sethi", "Supervisor"]
+    ],
+    "access_logs": [
+      [4901, 5, "Dispatch Office", "IN", "11:02"],
+      [4902, 1, "Tape Library", "IN", "11:03"],
+      [4903, 3, "Loading Bay", "IN", "11:04"],
+      [4904, 5, "Tape Library", "IN", "11:13"],
+      [4905, 2, "Security Desk", "OUT", "11:13"],
+      [4906, 4, "Tape Library", "OUT", "11:14"],
+      [4907, 1, "Tape Library", "OUT", "11:14"],
+      [4908, 4, "Tape Library", "IN", "11:15"]
+    ],
+    "statements": [
+      [4951, 1, "Tape Library", "11:00", "11:19", "I was in the Tape Library during that period."],
+      [4952, 2, "Security Desk", "11:00", "11:19", "I was in the Security Desk during that period."],
+      [4953, 3, "Loading Bay", "11:00", "11:19", "I was in the Loading Bay during that period."],
+      [4954, 4, "Staff Room", "11:15", "11:19", "I was in the Staff Room during that period."],
+      [4955, 5, "Dispatch Office", "11:00", "11:19", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Field Recorder",
+    "difficulty": "Intermediate",
+    "sequence": 20,
+    "brief": "The Broadcast Station reported that its field recorder went missing from the Tape Library. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Tape Library",
+    "start": "07:21",
+    "end": "07:27",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Isha Menon", "Duty officer"],
+      [2, "Priya Rao", "Technician"],
+      [3, "Kabir Sethi", "Records clerk"],
+      [4, "Maya Iyer", "Contractor"],
+      [5, "Farah Khan", "Supervisor"]
+    ],
+    "access_logs": [
+      [5001, 2, "Dispatch Office", "IN", "07:20"],
+      [5002, 4, "Tape Library", "IN", "07:21"],
+      [5003, 5, "Loading Bay", "IN", "07:22"],
+      [5004, 2, "Tape Library", "IN", "07:26"],
+      [5005, 3, "Security Desk", "OUT", "07:26"],
+      [5006, 1, "Tape Library", "OUT", "07:27"],
+      [5007, 4, "Tape Library", "OUT", "07:27"],
+      [5008, 1, "Tape Library", "IN", "07:28"]
+    ],
+    "statements": [
+      [5051, 1, "Staff Room", "07:28", "07:32", "I was in the Staff Room during that period."],
+      [5052, 2, "Dispatch Office", "07:18", "07:32", "I was in the Dispatch Office during that period."],
+      [5053, 3, "Security Desk", "07:18", "07:32", "I was in the Security Desk during that period."],
+      [5054, 4, "Tape Library", "07:18", "07:32", "I was in the Tape Library during that period."],
+      [5055, 5, "Loading Bay", "07:18", "07:32", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Proof Sheet",
+    "difficulty": "Intermediate",
+    "sequence": 21,
+    "brief": "The Printworks reported that its proof sheet went missing from the Plate Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Plate Room",
+    "start": "08:22",
+    "end": "08:29",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Vikram Das", "Duty officer"],
+      [2, "Zoya Ali", "Technician"],
+      [3, "Ravi Sen", "Records clerk"],
+      [4, "Farah Khan", "Contractor"],
+      [5, "Arun Nair", "Supervisor"]
+    ],
+    "access_logs": [
+      [5101, 2, "Dispatch Office", "IN", "08:21"],
+      [5102, 4, "Plate Room", "IN", "08:22"],
+      [5103, 3, "Loading Bay", "IN", "08:23"],
+      [5104, 2, "Plate Room", "IN", "08:26"],
+      [5105, 5, "Security Desk", "OUT", "08:28"],
+      [5106, 1, "Plate Room", "OUT", "08:29"],
+      [5107, 4, "Plate Room", "OUT", "08:29"],
+      [5108, 1, "Plate Room", "IN", "08:30"]
+    ],
+    "statements": [
+      [5151, 1, "Staff Room", "08:30", "08:34", "I was in the Staff Room during that period."],
+      [5152, 2, "Dispatch Office", "08:19", "08:34", "I was in the Dispatch Office during that period."],
+      [5153, 3, "Loading Bay", "08:19", "08:34", "I was in the Loading Bay during that period."],
+      [5154, 4, "Plate Room", "08:19", "08:34", "I was in the Plate Room during that period."],
+      [5155, 5, "Security Desk", "08:19", "08:34", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Engraving Plate",
+    "difficulty": "Intermediate",
+    "sequence": 22,
+    "brief": "The Printworks reported that its engraving plate went missing from the Plate Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Plate Room",
+    "start": "08:56",
+    "end": "09:05",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Diya Roy", "Duty officer"],
+      [2, "Priya Rao", "Technician"],
+      [3, "Arun Nair", "Records clerk"],
+      [4, "Isha Menon", "Contractor"],
+      [5, "Aman Patel", "Supervisor"]
+    ],
+    "access_logs": [
+      [5201, 4, "Dispatch Office", "IN", "08:55"],
+      [5202, 1, "Plate Room", "IN", "08:56"],
+      [5203, 5, "Loading Bay", "IN", "08:57"],
+      [5204, 4, "Plate Room", "IN", "09:00"],
+      [5205, 2, "Security Desk", "OUT", "09:04"],
+      [5206, 3, "Plate Room", "OUT", "09:05"],
+      [5207, 1, "Plate Room", "OUT", "09:05"],
+      [5208, 3, "Plate Room", "IN", "09:06"]
+    ],
+    "statements": [
+      [5251, 1, "Plate Room", "08:53", "09:10", "I was in the Plate Room during that period."],
+      [5252, 2, "Security Desk", "08:53", "09:10", "I was in the Security Desk during that period."],
+      [5253, 3, "Staff Room", "09:06", "09:10", "I was in the Staff Room during that period."],
+      [5254, 4, "Dispatch Office", "08:53", "09:10", "I was in the Dispatch Office during that period."],
+      [5255, 5, "Loading Bay", "08:53", "09:10", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Print Register",
+    "difficulty": "Intermediate",
+    "sequence": 23,
+    "brief": "The Printworks reported that its print register went missing from the Plate Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Plate Room",
+    "start": "14:09",
+    "end": "14:19",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Aman Patel", "Duty officer"],
+      [2, "Ravi Sen", "Technician"],
+      [3, "Zoya Ali", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [5301, 1, "Dispatch Office", "IN", "14:08"],
+      [5302, 2, "Plate Room", "IN", "14:09"],
+      [5303, 3, "Loading Bay", "IN", "14:10"],
+      [5304, 1, "Plate Room", "IN", "14:15"],
+      [5305, 5, "Security Desk", "OUT", "14:18"],
+      [5306, 4, "Plate Room", "OUT", "14:19"],
+      [5307, 2, "Plate Room", "OUT", "14:19"],
+      [5308, 4, "Plate Room", "IN", "14:20"]
+    ],
+    "statements": [
+      [5351, 1, "Dispatch Office", "14:06", "14:24", "I was in the Dispatch Office during that period."],
+      [5352, 2, "Plate Room", "14:06", "14:24", "I was in the Plate Room during that period."],
+      [5353, 3, "Loading Bay", "14:06", "14:24", "I was in the Loading Bay during that period."],
+      [5354, 4, "Staff Room", "14:20", "14:24", "I was in the Staff Room during that period."],
+      [5355, 5, "Security Desk", "14:06", "14:24", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Color Sample",
+    "difficulty": "Intermediate",
+    "sequence": 24,
+    "brief": "The Printworks reported that its color sample went missing from the Plate Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Plate Room",
+    "start": "20:21",
+    "end": "20:28",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Aman Patel", "Duty officer"],
+      [2, "Maya Iyer", "Technician"],
+      [3, "Isha Menon", "Records clerk"],
+      [4, "Tara Joshi", "Contractor"],
+      [5, "Kavya Bose", "Supervisor"]
+    ],
+    "access_logs": [
+      [5401, 4, "Dispatch Office", "IN", "20:20"],
+      [5402, 4, "Plate Room", "IN", "20:21"],
+      [5403, 1, "Plate Room", "IN", "20:21"],
+      [5404, 5, "Loading Bay", "IN", "20:22"],
+      [5405, 3, "Security Desk", "OUT", "20:27"],
+      [5406, 2, "Plate Room", "OUT", "20:28"],
+      [5407, 1, "Plate Room", "OUT", "20:28"],
+      [5408, 2, "Plate Room", "IN", "20:29"]
+    ],
+    "statements": [
+      [5451, 1, "Plate Room", "20:18", "20:33", "I was in the Plate Room during that period."],
+      [5452, 2, "Staff Room", "20:29", "20:33", "I was in the Staff Room during that period."],
+      [5453, 3, "Security Desk", "20:18", "20:33", "I was in the Security Desk during that period."],
+      [5454, 4, "Dispatch Office", "20:18", "20:33", "I was in the Dispatch Office during that period."],
+      [5455, 5, "Loading Bay", "20:18", "20:33", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Paper Ledger",
+    "difficulty": "Intermediate",
+    "sequence": 25,
+    "brief": "The Printworks reported that its paper ledger went missing from the Plate Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Plate Room",
+    "start": "14:58",
+    "end": "15:10",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Isha Menon", "Duty officer"],
+      [2, "Anika Mehta", "Technician"],
+      [3, "Ravi Sen", "Records clerk"],
+      [4, "Aman Patel", "Contractor"],
+      [5, "Priya Rao", "Supervisor"]
+    ],
+    "access_logs": [
+      [5501, 3, "Dispatch Office", "IN", "14:57"],
+      [5502, 2, "Plate Room", "IN", "14:58"],
+      [5503, 3, "Plate Room", "IN", "14:59"],
+      [5504, 4, "Loading Bay", "IN", "14:59"],
+      [5505, 5, "Security Desk", "OUT", "15:09"],
+      [5506, 1, "Plate Room", "OUT", "15:10"],
+      [5507, 2, "Plate Room", "OUT", "15:10"],
+      [5508, 1, "Plate Room", "IN", "15:11"]
+    ],
+    "statements": [
+      [5551, 1, "Staff Room", "15:11", "15:15", "I was in the Staff Room during that period."],
+      [5552, 2, "Plate Room", "14:55", "15:15", "I was in the Plate Room during that period."],
+      [5553, 3, "Dispatch Office", "14:55", "15:15", "I was in the Dispatch Office during that period."],
+      [5554, 4, "Loading Bay", "14:55", "15:15", "I was in the Loading Bay during that period."],
+      [5555, 5, "Security Desk", "14:55", "15:15", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Council Minutes",
+    "difficulty": "Intermediate",
+    "sequence": 26,
+    "brief": "The City Archive reported that its council minutes went missing from the Records Annex. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Records Annex",
+    "start": "06:15",
+    "end": "06:26",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Vikram Das", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Maya Iyer", "Records clerk"],
+      [4, "Neil Shah", "Contractor"],
+      [5, "Farah Khan", "Supervisor"]
+    ],
+    "access_logs": [
+      [5601, 5, "Dispatch Office", "IN", "06:14"],
+      [5602, 2, "Records Annex", "IN", "06:15"],
+      [5603, 5, "Records Annex", "IN", "06:16"],
+      [5604, 1, "Loading Bay", "IN", "06:16"],
+      [5605, 4, "Security Desk", "OUT", "06:25"],
+      [5606, 3, "Records Annex", "OUT", "06:26"],
+      [5607, 2, "Records Annex", "OUT", "06:26"],
+      [5608, 3, "Records Annex", "IN", "06:27"]
+    ],
+    "statements": [
+      [5651, 1, "Loading Bay", "06:12", "06:31", "I was in the Loading Bay during that period."],
+      [5652, 2, "Records Annex", "06:12", "06:31", "I was in the Records Annex during that period."],
+      [5653, 3, "Staff Room", "06:27", "06:31", "I was in the Staff Room during that period."],
+      [5654, 4, "Security Desk", "06:12", "06:31", "I was in the Security Desk during that period."],
+      [5655, 5, "Dispatch Office", "06:12", "06:31", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Survey Map",
+    "difficulty": "Intermediate",
+    "sequence": 27,
+    "brief": "The City Archive reported that its survey map went missing from the Records Annex. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Records Annex",
+    "start": "19:49",
+    "end": "19:56",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Anika Mehta", "Duty officer"],
+      [2, "Kabir Sethi", "Technician"],
+      [3, "Maya Iyer", "Records clerk"],
+      [4, "Kavya Bose", "Contractor"],
+      [5, "Ravi Sen", "Supervisor"]
+    ],
+    "access_logs": [
+      [5701, 5, "Dispatch Office", "IN", "19:48"],
+      [5702, 1, "Records Annex", "IN", "19:49"],
+      [5703, 2, "Loading Bay", "IN", "19:50"],
+      [5704, 5, "Records Annex", "IN", "19:54"],
+      [5705, 4, "Security Desk", "OUT", "19:55"],
+      [5706, 3, "Records Annex", "OUT", "19:56"],
+      [5707, 1, "Records Annex", "OUT", "19:56"],
+      [5708, 3, "Records Annex", "IN", "19:57"]
+    ],
+    "statements": [
+      [5751, 1, "Records Annex", "19:46", "20:01", "I was in the Records Annex during that period."],
+      [5752, 2, "Loading Bay", "19:46", "20:01", "I was in the Loading Bay during that period."],
+      [5753, 3, "Staff Room", "19:57", "20:01", "I was in the Staff Room during that period."],
+      [5754, 4, "Security Desk", "19:46", "20:01", "I was in the Security Desk during that period."],
+      [5755, 5, "Dispatch Office", "19:46", "20:01", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Street Register",
+    "difficulty": "Intermediate",
+    "sequence": 28,
+    "brief": "The City Archive reported that its street register went missing from the Records Annex. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Records Annex",
+    "start": "11:02",
+    "end": "11:07",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Aman Patel", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Tara Joshi", "Contractor"],
+      [5, "Kabir Sethi", "Supervisor"]
+    ],
+    "access_logs": [
+      [5801, 5, "Dispatch Office", "IN", "11:01"],
+      [5802, 2, "Records Annex", "IN", "11:02"],
+      [5803, 3, "Loading Bay", "IN", "11:03"],
+      [5804, 5, "Records Annex", "IN", "11:05"],
+      [5805, 1, "Security Desk", "OUT", "11:06"],
+      [5806, 4, "Records Annex", "OUT", "11:07"],
+      [5807, 2, "Records Annex", "OUT", "11:07"],
+      [5808, 4, "Records Annex", "IN", "11:08"]
+    ],
+    "statements": [
+      [5851, 1, "Security Desk", "10:59", "11:12", "I was in the Security Desk during that period."],
+      [5852, 2, "Records Annex", "10:59", "11:12", "I was in the Records Annex during that period."],
+      [5853, 3, "Loading Bay", "10:59", "11:12", "I was in the Loading Bay during that period."],
+      [5854, 4, "Staff Room", "11:08", "11:12", "I was in the Staff Room during that period."],
+      [5855, 5, "Dispatch Office", "10:59", "11:12", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Permit Index",
+    "difficulty": "Intermediate",
+    "sequence": 29,
+    "brief": "The City Archive reported that its permit index went missing from the Records Annex. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Records Annex",
+    "start": "08:14",
+    "end": "08:25",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Kavya Bose", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Priya Rao", "Contractor"],
+      [5, "Isha Menon", "Supervisor"]
+    ],
+    "access_logs": [
+      [5901, 3, "Dispatch Office", "IN", "08:13"],
+      [5902, 2, "Records Annex", "IN", "08:14"],
+      [5903, 1, "Loading Bay", "IN", "08:15"],
+      [5904, 3, "Records Annex", "IN", "08:20"],
+      [5905, 5, "Security Desk", "OUT", "08:24"],
+      [5906, 4, "Records Annex", "OUT", "08:25"],
+      [5907, 2, "Records Annex", "OUT", "08:25"],
+      [5908, 4, "Records Annex", "IN", "08:26"]
+    ],
+    "statements": [
+      [5951, 1, "Loading Bay", "08:11", "08:30", "I was in the Loading Bay during that period."],
+      [5952, 2, "Records Annex", "08:11", "08:30", "I was in the Records Annex during that period."],
+      [5953, 3, "Dispatch Office", "08:11", "08:30", "I was in the Dispatch Office during that period."],
+      [5954, 4, "Staff Room", "08:26", "08:30", "I was in the Staff Room during that period."],
+      [5955, 5, "Security Desk", "08:11", "08:30", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Deed Book",
+    "difficulty": "Intermediate",
+    "sequence": 30,
+    "brief": "The City Archive reported that its deed book went missing from the Records Annex. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Records Annex",
+    "start": "14:26",
+    "end": "14:31",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Aman Patel", "Duty officer"],
+      [2, "Vikram Das", "Technician"],
+      [3, "Kavya Bose", "Records clerk"],
+      [4, "Neil Shah", "Contractor"],
+      [5, "Priya Rao", "Supervisor"]
+    ],
+    "access_logs": [
+      [6001, 1, "Dispatch Office", "IN", "14:25"],
+      [6002, 3, "Records Annex", "IN", "14:26"],
+      [6003, 4, "Loading Bay", "IN", "14:27"],
+      [6004, 1, "Records Annex", "IN", "14:29"],
+      [6005, 5, "Security Desk", "OUT", "14:30"],
+      [6006, 2, "Records Annex", "OUT", "14:31"],
+      [6007, 3, "Records Annex", "OUT", "14:31"],
+      [6008, 2, "Records Annex", "IN", "14:32"]
+    ],
+    "statements": [
+      [6051, 1, "Dispatch Office", "14:23", "14:36", "I was in the Dispatch Office during that period."],
+      [6052, 2, "Staff Room", "14:32", "14:36", "I was in the Staff Room during that period."],
+      [6053, 3, "Records Annex", "14:23", "14:36", "I was in the Records Annex during that period."],
+      [6054, 4, "Loading Bay", "14:23", "14:36", "I was in the Loading Bay during that period."],
+      [6055, 5, "Security Desk", "14:23", "14:36", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Meteorite Fragment",
+    "difficulty": "Experienced",
+    "sequence": 1,
+    "brief": "The Geology Center reported that its meteorite fragment went missing from the Sample Repository. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Sample Repository",
+    "start": "10:59",
+    "end": "11:07",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Isha Menon", "Duty officer"],
+      [2, "Farah Khan", "Technician"],
+      [3, "Anika Mehta", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [6101, 1, "Dispatch Office", "IN", "10:58"],
+      [6102, 3, "Sample Repository", "IN", "10:59"],
+      [6103, 2, "Security Desk", "IN", "10:59"],
+      [6104, 4, "Loading Bay", "IN", "11:00"],
+      [6105, 2, "Security Desk", "OUT", "11:06"],
+      [6106, 1, "Sample Repository", "IN", "11:07"],
+      [6107, 5, "Sample Repository", "OUT", "11:07"],
+      [6108, 3, "Sample Repository", "OUT", "11:07"],
+      [6109, 1, "Sample Repository", "OUT", "11:07"],
+      [6110, 4, "Loading Bay", "OUT", "11:07"],
+      [6111, 5, "Sample Repository", "IN", "11:08"]
+    ],
+    "statements": [
+      [6151, 1, "Dispatch Office", "10:56", "11:12", "I was in the Dispatch Office during that period."],
+      [6152, 2, "Security Desk", "10:56", "11:12", "I was in the Security Desk during that period."],
+      [6153, 3, "Sample Repository", "10:56", "11:12", "I was in the Sample Repository during that period."],
+      [6154, 4, "Loading Bay", "10:56", "11:12", "I was in the Loading Bay during that period."],
+      [6155, 5, "Staff Room", "11:08", "11:12", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Core Sample",
+    "difficulty": "Experienced",
+    "sequence": 2,
+    "brief": "The Geology Center reported that its core sample went missing from the Sample Repository. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Sample Repository",
+    "start": "15:56",
+    "end": "16:07",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Farah Khan", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Isha Menon", "Records clerk"],
+      [4, "Ravi Sen", "Contractor"],
+      [5, "Vikram Das", "Supervisor"]
+    ],
+    "access_logs": [
+      [6201, 4, "Dispatch Office", "IN", "15:55"],
+      [6202, 1, "Sample Repository", "IN", "15:56"],
+      [6203, 3, "Security Desk", "IN", "15:56"],
+      [6204, 2, "Loading Bay", "IN", "15:57"],
+      [6205, 4, "Sample Repository", "IN", "16:03"],
+      [6206, 3, "Security Desk", "OUT", "16:06"],
+      [6207, 5, "Sample Repository", "OUT", "16:07"],
+      [6208, 1, "Sample Repository", "OUT", "16:07"],
+      [6209, 4, "Sample Repository", "OUT", "16:07"],
+      [6210, 2, "Loading Bay", "OUT", "16:07"],
+      [6211, 5, "Sample Repository", "IN", "16:08"]
+    ],
+    "statements": [
+      [6251, 1, "Sample Repository", "15:53", "16:12", "I was in the Sample Repository during that period."],
+      [6252, 2, "Loading Bay", "15:53", "16:12", "I was in the Loading Bay during that period."],
+      [6253, 3, "Security Desk", "15:53", "16:12", "I was in the Security Desk during that period."],
+      [6254, 4, "Dispatch Office", "15:53", "16:12", "I was in the Dispatch Office during that period."],
+      [6255, 5, "Staff Room", "16:08", "16:12", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Mineral Tray",
+    "difficulty": "Experienced",
+    "sequence": 3,
+    "brief": "The Geology Center reported that its mineral tray went missing from the Sample Repository. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Sample Repository",
+    "start": "12:52",
+    "end": "12:59",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Aman Patel", "Duty officer"],
+      [2, "Kabir Sethi", "Technician"],
+      [3, "Zoya Ali", "Records clerk"],
+      [4, "Maya Iyer", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [6301, 5, "Dispatch Office", "IN", "12:51"],
+      [6302, 5, "Sample Repository", "IN", "12:52"],
+      [6303, 3, "Sample Repository", "IN", "12:52"],
+      [6304, 2, "Security Desk", "IN", "12:52"],
+      [6305, 4, "Loading Bay", "IN", "12:53"],
+      [6306, 2, "Security Desk", "OUT", "12:58"],
+      [6307, 1, "Sample Repository", "OUT", "12:59"],
+      [6308, 3, "Sample Repository", "OUT", "12:59"],
+      [6309, 5, "Sample Repository", "OUT", "12:59"],
+      [6310, 4, "Loading Bay", "OUT", "12:59"],
+      [6311, 1, "Sample Repository", "IN", "13:00"]
+    ],
+    "statements": [
+      [6351, 1, "Staff Room", "13:00", "13:04", "I was in the Staff Room during that period."],
+      [6352, 2, "Security Desk", "12:49", "13:04", "I was in the Security Desk during that period."],
+      [6353, 3, "Sample Repository", "12:49", "13:04", "I was in the Sample Repository during that period."],
+      [6354, 4, "Loading Bay", "12:49", "13:04", "I was in the Loading Bay during that period."],
+      [6355, 5, "Dispatch Office", "12:49", "13:04", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Survey Notebook",
+    "difficulty": "Experienced",
+    "sequence": 4,
+    "brief": "The Geology Center reported that its survey notebook went missing from the Sample Repository. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Sample Repository",
+    "start": "13:56",
+    "end": "14:02",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Diya Roy", "Duty officer"],
+      [2, "Kabir Sethi", "Technician"],
+      [3, "Tara Joshi", "Records clerk"],
+      [4, "Anika Mehta", "Contractor"],
+      [5, "Kavya Bose", "Supervisor"]
+    ],
+    "access_logs": [
+      [6401, 4, "Dispatch Office", "IN", "13:55"],
+      [6402, 2, "Sample Repository", "IN", "13:56"],
+      [6403, 3, "Security Desk", "IN", "13:56"],
+      [6404, 5, "Loading Bay", "IN", "13:57"],
+      [6405, 4, "Sample Repository", "IN", "14:00"],
+      [6406, 3, "Security Desk", "OUT", "14:01"],
+      [6407, 1, "Sample Repository", "OUT", "14:02"],
+      [6408, 2, "Sample Repository", "OUT", "14:02"],
+      [6409, 4, "Sample Repository", "OUT", "14:02"],
+      [6410, 5, "Loading Bay", "OUT", "14:02"],
+      [6411, 1, "Sample Repository", "IN", "14:03"]
+    ],
+    "statements": [
+      [6451, 1, "Staff Room", "14:03", "14:07", "I was in the Staff Room during that period."],
+      [6452, 2, "Sample Repository", "13:53", "14:07", "I was in the Sample Repository during that period."],
+      [6453, 3, "Security Desk", "13:53", "14:07", "I was in the Security Desk during that period."],
+      [6454, 4, "Dispatch Office", "13:53", "14:07", "I was in the Dispatch Office during that period."],
+      [6455, 5, "Loading Bay", "13:53", "14:07", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Seismic Reel",
+    "difficulty": "Experienced",
+    "sequence": 5,
+    "brief": "The Geology Center reported that its seismic reel went missing from the Sample Repository. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Sample Repository",
+    "start": "12:45",
+    "end": "12:51",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Anika Mehta", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Arun Nair", "Contractor"],
+      [5, "Kabir Sethi", "Supervisor"]
+    ],
+    "access_logs": [
+      [6501, 3, "Dispatch Office", "IN", "12:44"],
+      [6502, 2, "Sample Repository", "IN", "12:45"],
+      [6503, 4, "Security Desk", "IN", "12:45"],
+      [6504, 1, "Loading Bay", "IN", "12:46"],
+      [6505, 3, "Sample Repository", "IN", "12:48"],
+      [6506, 4, "Security Desk", "OUT", "12:50"],
+      [6507, 5, "Sample Repository", "OUT", "12:51"],
+      [6508, 2, "Sample Repository", "OUT", "12:51"],
+      [6509, 3, "Sample Repository", "OUT", "12:51"],
+      [6510, 1, "Loading Bay", "OUT", "12:51"],
+      [6511, 5, "Sample Repository", "IN", "12:52"]
+    ],
+    "statements": [
+      [6551, 1, "Loading Bay", "12:42", "12:56", "I was in the Loading Bay during that period."],
+      [6552, 2, "Sample Repository", "12:42", "12:56", "I was in the Sample Repository during that period."],
+      [6553, 3, "Dispatch Office", "12:42", "12:56", "I was in the Dispatch Office during that period."],
+      [6554, 4, "Security Desk", "12:42", "12:56", "I was in the Security Desk during that period."],
+      [6555, 5, "Staff Room", "12:52", "12:56", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Silent Film Reel",
+    "difficulty": "Experienced",
+    "sequence": 6,
+    "brief": "The Film Archive reported that its silent film reel went missing from the Cold Storage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Cold Storage",
+    "start": "08:48",
+    "end": "08:54",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Zoya Ali", "Duty officer"],
+      [2, "Tara Joshi", "Technician"],
+      [3, "Kabir Sethi", "Records clerk"],
+      [4, "Ravi Sen", "Contractor"],
+      [5, "Arun Nair", "Supervisor"]
+    ],
+    "access_logs": [
+      [6601, 3, "Dispatch Office", "IN", "08:47"],
+      [6602, 4, "Cold Storage", "IN", "08:48"],
+      [6603, 1, "Security Desk", "IN", "08:48"],
+      [6604, 5, "Loading Bay", "IN", "08:49"],
+      [6605, 3, "Cold Storage", "IN", "08:52"],
+      [6606, 1, "Security Desk", "OUT", "08:53"],
+      [6607, 2, "Cold Storage", "OUT", "08:54"],
+      [6608, 4, "Cold Storage", "OUT", "08:54"],
+      [6609, 3, "Cold Storage", "OUT", "08:54"],
+      [6610, 5, "Loading Bay", "OUT", "08:54"],
+      [6611, 2, "Cold Storage", "IN", "08:55"]
+    ],
+    "statements": [
+      [6651, 1, "Security Desk", "08:45", "08:59", "I was in the Security Desk during that period."],
+      [6652, 2, "Staff Room", "08:55", "08:59", "I was in the Staff Room during that period."],
+      [6653, 3, "Dispatch Office", "08:45", "08:59", "I was in the Dispatch Office during that period."],
+      [6654, 4, "Cold Storage", "08:45", "08:59", "I was in the Cold Storage during that period."],
+      [6655, 5, "Loading Bay", "08:45", "08:59", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Original Negative",
+    "difficulty": "Experienced",
+    "sequence": 7,
+    "brief": "The Film Archive reported that its original negative went missing from the Cold Storage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Cold Storage",
+    "start": "12:36",
+    "end": "12:44",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Tara Joshi", "Duty officer"],
+      [2, "Diya Roy", "Technician"],
+      [3, "Zoya Ali", "Records clerk"],
+      [4, "Farah Khan", "Contractor"],
+      [5, "Vikram Das", "Supervisor"]
+    ],
+    "access_logs": [
+      [6701, 4, "Dispatch Office", "IN", "12:35"],
+      [6702, 1, "Cold Storage", "IN", "12:36"],
+      [6703, 5, "Security Desk", "IN", "12:36"],
+      [6704, 3, "Loading Bay", "IN", "12:37"],
+      [6705, 4, "Cold Storage", "IN", "12:38"],
+      [6706, 5, "Security Desk", "OUT", "12:43"],
+      [6707, 2, "Cold Storage", "OUT", "12:44"],
+      [6708, 1, "Cold Storage", "OUT", "12:44"],
+      [6709, 4, "Cold Storage", "OUT", "12:44"],
+      [6710, 3, "Loading Bay", "OUT", "12:44"],
+      [6711, 2, "Cold Storage", "IN", "12:45"]
+    ],
+    "statements": [
+      [6751, 1, "Cold Storage", "12:33", "12:49", "I was in the Cold Storage during that period."],
+      [6752, 2, "Staff Room", "12:45", "12:49", "I was in the Staff Room during that period."],
+      [6753, 3, "Loading Bay", "12:33", "12:49", "I was in the Loading Bay during that period."],
+      [6754, 4, "Dispatch Office", "12:33", "12:49", "I was in the Dispatch Office during that period."],
+      [6755, 5, "Security Desk", "12:33", "12:49", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Sound Master",
+    "difficulty": "Experienced",
+    "sequence": 8,
+    "brief": "The Film Archive reported that its sound master went missing from the Cold Storage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Cold Storage",
+    "start": "09:10",
+    "end": "09:18",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Tara Joshi", "Duty officer"],
+      [2, "Anika Mehta", "Technician"],
+      [3, "Aman Patel", "Records clerk"],
+      [4, "Zoya Ali", "Contractor"],
+      [5, "Isha Menon", "Supervisor"]
+    ],
+    "access_logs": [
+      [6801, 5, "Dispatch Office", "IN", "09:09"],
+      [6802, 3, "Cold Storage", "IN", "09:10"],
+      [6803, 1, "Security Desk", "IN", "09:10"],
+      [6804, 4, "Loading Bay", "IN", "09:11"],
+      [6805, 5, "Cold Storage", "IN", "09:13"],
+      [6806, 1, "Security Desk", "OUT", "09:17"],
+      [6807, 2, "Cold Storage", "OUT", "09:18"],
+      [6808, 3, "Cold Storage", "OUT", "09:18"],
+      [6809, 5, "Cold Storage", "OUT", "09:18"],
+      [6810, 4, "Loading Bay", "OUT", "09:18"],
+      [6811, 2, "Cold Storage", "IN", "09:19"]
+    ],
+    "statements": [
+      [6851, 1, "Security Desk", "09:07", "09:23", "I was in the Security Desk during that period."],
+      [6852, 2, "Staff Room", "09:19", "09:23", "I was in the Staff Room during that period."],
+      [6853, 3, "Cold Storage", "09:07", "09:23", "I was in the Cold Storage during that period."],
+      [6854, 4, "Loading Bay", "09:07", "09:23", "I was in the Loading Bay during that period."],
+      [6855, 5, "Dispatch Office", "09:07", "09:23", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Restoration Log",
+    "difficulty": "Experienced",
+    "sequence": 9,
+    "brief": "The Film Archive reported that its restoration log went missing from the Cold Storage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Cold Storage",
+    "start": "19:31",
+    "end": "19:40",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Farah Khan", "Duty officer"],
+      [2, "Kavya Bose", "Technician"],
+      [3, "Ravi Sen", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [6901, 3, "Dispatch Office", "IN", "19:30"],
+      [6902, 4, "Cold Storage", "IN", "19:31"],
+      [6903, 2, "Security Desk", "IN", "19:31"],
+      [6904, 1, "Loading Bay", "IN", "19:32"],
+      [6905, 3, "Cold Storage", "IN", "19:33"],
+      [6906, 2, "Security Desk", "OUT", "19:39"],
+      [6907, 5, "Cold Storage", "OUT", "19:40"],
+      [6908, 4, "Cold Storage", "OUT", "19:40"],
+      [6909, 3, "Cold Storage", "OUT", "19:40"],
+      [6910, 1, "Loading Bay", "OUT", "19:40"],
+      [6911, 5, "Cold Storage", "IN", "19:41"]
+    ],
+    "statements": [
+      [6951, 1, "Loading Bay", "19:28", "19:45", "I was in the Loading Bay during that period."],
+      [6952, 2, "Security Desk", "19:28", "19:45", "I was in the Security Desk during that period."],
+      [6953, 3, "Dispatch Office", "19:28", "19:45", "I was in the Dispatch Office during that period."],
+      [6954, 4, "Cold Storage", "19:28", "19:45", "I was in the Cold Storage during that period."],
+      [6955, 5, "Staff Room", "19:41", "19:45", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Color Reference",
+    "difficulty": "Experienced",
+    "sequence": 10,
+    "brief": "The Film Archive reported that its color reference went missing from the Cold Storage. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Cold Storage",
+    "start": "06:08",
+    "end": "06:19",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Priya Rao", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Isha Menon", "Records clerk"],
+      [4, "Farah Khan", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [7001, 4, "Dispatch Office", "IN", "06:07"],
+      [7002, 3, "Cold Storage", "IN", "06:08"],
+      [7003, 2, "Security Desk", "IN", "06:08"],
+      [7004, 4, "Cold Storage", "IN", "06:09"],
+      [7005, 1, "Loading Bay", "IN", "06:09"],
+      [7006, 2, "Security Desk", "OUT", "06:18"],
+      [7007, 5, "Cold Storage", "OUT", "06:19"],
+      [7008, 3, "Cold Storage", "OUT", "06:19"],
+      [7009, 4, "Cold Storage", "OUT", "06:19"],
+      [7010, 1, "Loading Bay", "OUT", "06:19"],
+      [7011, 5, "Cold Storage", "IN", "06:20"]
+    ],
+    "statements": [
+      [7051, 1, "Loading Bay", "06:05", "06:24", "I was in the Loading Bay during that period."],
+      [7052, 2, "Security Desk", "06:05", "06:24", "I was in the Security Desk during that period."],
+      [7053, 3, "Cold Storage", "06:05", "06:24", "I was in the Cold Storage during that period."],
+      [7054, 4, "Dispatch Office", "06:05", "06:24", "I was in the Dispatch Office during that period."],
+      [7055, 5, "Staff Room", "06:20", "06:24", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Pocket Chronometer",
+    "difficulty": "Experienced",
+    "sequence": 11,
+    "brief": "The Clock Workshop reported that its pocket chronometer went missing from the Calibration Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Calibration Room",
+    "start": "06:24",
+    "end": "06:33",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Priya Rao", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Ravi Sen", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [7101, 1, "Dispatch Office", "IN", "06:23"],
+      [7102, 4, "Calibration Room", "IN", "06:24"],
+      [7103, 2, "Security Desk", "IN", "06:24"],
+      [7104, 5, "Loading Bay", "IN", "06:25"],
+      [7105, 1, "Calibration Room", "IN", "06:29"],
+      [7106, 2, "Security Desk", "OUT", "06:32"],
+      [7107, 3, "Calibration Room", "OUT", "06:33"],
+      [7108, 4, "Calibration Room", "OUT", "06:33"],
+      [7109, 1, "Calibration Room", "OUT", "06:33"],
+      [7110, 5, "Loading Bay", "OUT", "06:33"],
+      [7111, 3, "Calibration Room", "IN", "06:34"]
+    ],
+    "statements": [
+      [7151, 1, "Dispatch Office", "06:21", "06:38", "I was in the Dispatch Office during that period."],
+      [7152, 2, "Security Desk", "06:21", "06:38", "I was in the Security Desk during that period."],
+      [7153, 3, "Staff Room", "06:34", "06:38", "I was in the Staff Room during that period."],
+      [7154, 4, "Calibration Room", "06:21", "06:38", "I was in the Calibration Room during that period."],
+      [7155, 5, "Loading Bay", "06:21", "06:38", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Brass Escapement",
+    "difficulty": "Experienced",
+    "sequence": 12,
+    "brief": "The Clock Workshop reported that its brass escapement went missing from the Calibration Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Calibration Room",
+    "start": "16:47",
+    "end": "16:53",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Maya Iyer", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Farah Khan", "Records clerk"],
+      [4, "Neil Shah", "Contractor"],
+      [5, "Zoya Ali", "Supervisor"]
+    ],
+    "access_logs": [
+      [7201, 3, "Dispatch Office", "IN", "16:46"],
+      [7202, 3, "Calibration Room", "IN", "16:47"],
+      [7203, 1, "Calibration Room", "IN", "16:47"],
+      [7204, 4, "Security Desk", "IN", "16:47"],
+      [7205, 2, "Loading Bay", "IN", "16:48"],
+      [7206, 4, "Security Desk", "OUT", "16:52"],
+      [7207, 5, "Calibration Room", "OUT", "16:53"],
+      [7208, 1, "Calibration Room", "OUT", "16:53"],
+      [7209, 3, "Calibration Room", "OUT", "16:53"],
+      [7210, 2, "Loading Bay", "OUT", "16:53"],
+      [7211, 5, "Calibration Room", "IN", "16:54"]
+    ],
+    "statements": [
+      [7251, 1, "Calibration Room", "16:44", "16:58", "I was in the Calibration Room during that period."],
+      [7252, 2, "Loading Bay", "16:44", "16:58", "I was in the Loading Bay during that period."],
+      [7253, 3, "Dispatch Office", "16:44", "16:58", "I was in the Dispatch Office during that period."],
+      [7254, 4, "Security Desk", "16:44", "16:58", "I was in the Security Desk during that period."],
+      [7255, 5, "Staff Room", "16:54", "16:58", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Timing Notebook",
+    "difficulty": "Experienced",
+    "sequence": 13,
+    "brief": "The Clock Workshop reported that its timing notebook went missing from the Calibration Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Calibration Room",
+    "start": "17:59",
+    "end": "18:06",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Maya Iyer", "Duty officer"],
+      [2, "Arun Nair", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Ravi Sen", "Supervisor"]
+    ],
+    "access_logs": [
+      [7301, 3, "Dispatch Office", "IN", "17:58"],
+      [7302, 1, "Calibration Room", "IN", "17:59"],
+      [7303, 2, "Security Desk", "IN", "17:59"],
+      [7304, 4, "Loading Bay", "IN", "18:00"],
+      [7305, 3, "Calibration Room", "IN", "18:05"],
+      [7306, 2, "Security Desk", "OUT", "18:05"],
+      [7307, 5, "Calibration Room", "OUT", "18:06"],
+      [7308, 1, "Calibration Room", "OUT", "18:06"],
+      [7309, 3, "Calibration Room", "OUT", "18:06"],
+      [7310, 4, "Loading Bay", "OUT", "18:06"],
+      [7311, 5, "Calibration Room", "IN", "18:07"]
+    ],
+    "statements": [
+      [7351, 1, "Calibration Room", "17:56", "18:11", "I was in the Calibration Room during that period."],
+      [7352, 2, "Security Desk", "17:56", "18:11", "I was in the Security Desk during that period."],
+      [7353, 3, "Dispatch Office", "17:56", "18:11", "I was in the Dispatch Office during that period."],
+      [7354, 4, "Loading Bay", "17:56", "18:11", "I was in the Loading Bay during that period."],
+      [7355, 5, "Staff Room", "18:07", "18:11", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Master Dial",
+    "difficulty": "Experienced",
+    "sequence": 14,
+    "brief": "The Clock Workshop reported that its master dial went missing from the Calibration Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Calibration Room",
+    "start": "19:59",
+    "end": "20:04",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Tara Joshi", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Isha Menon", "Records clerk"],
+      [4, "Zoya Ali", "Contractor"],
+      [5, "Ravi Sen", "Supervisor"]
+    ],
+    "access_logs": [
+      [7401, 2, "Dispatch Office", "IN", "19:58"],
+      [7402, 1, "Calibration Room", "IN", "19:59"],
+      [7403, 4, "Security Desk", "IN", "19:59"],
+      [7404, 5, "Loading Bay", "IN", "20:00"],
+      [7405, 2, "Calibration Room", "IN", "20:03"],
+      [7406, 4, "Security Desk", "OUT", "20:03"],
+      [7407, 3, "Calibration Room", "OUT", "20:04"],
+      [7408, 1, "Calibration Room", "OUT", "20:04"],
+      [7409, 2, "Calibration Room", "OUT", "20:04"],
+      [7410, 5, "Loading Bay", "OUT", "20:04"],
+      [7411, 3, "Calibration Room", "IN", "20:05"]
+    ],
+    "statements": [
+      [7451, 1, "Calibration Room", "19:56", "20:09", "I was in the Calibration Room during that period."],
+      [7452, 2, "Dispatch Office", "19:56", "20:09", "I was in the Dispatch Office during that period."],
+      [7453, 3, "Staff Room", "20:05", "20:09", "I was in the Staff Room during that period."],
+      [7454, 4, "Security Desk", "19:56", "20:09", "I was in the Security Desk during that period."],
+      [7455, 5, "Loading Bay", "19:56", "20:09", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Pendulum Bob",
+    "difficulty": "Experienced",
+    "sequence": 15,
+    "brief": "The Clock Workshop reported that its pendulum bob went missing from the Calibration Room. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Calibration Room",
+    "start": "16:52",
+    "end": "16:59",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Arun Nair", "Duty officer"],
+      [2, "Maya Iyer", "Technician"],
+      [3, "Tara Joshi", "Records clerk"],
+      [4, "Ravi Sen", "Contractor"],
+      [5, "Diya Roy", "Supervisor"]
+    ],
+    "access_logs": [
+      [7501, 4, "Dispatch Office", "IN", "16:51"],
+      [7502, 5, "Calibration Room", "IN", "16:52"],
+      [7503, 3, "Security Desk", "IN", "16:52"],
+      [7504, 4, "Calibration Room", "IN", "16:53"],
+      [7505, 1, "Loading Bay", "IN", "16:53"],
+      [7506, 3, "Security Desk", "OUT", "16:58"],
+      [7507, 2, "Calibration Room", "OUT", "16:59"],
+      [7508, 5, "Calibration Room", "OUT", "16:59"],
+      [7509, 4, "Calibration Room", "OUT", "16:59"],
+      [7510, 1, "Loading Bay", "OUT", "16:59"],
+      [7511, 2, "Calibration Room", "IN", "17:00"]
+    ],
+    "statements": [
+      [7551, 1, "Loading Bay", "16:49", "17:04", "I was in the Loading Bay during that period."],
+      [7552, 2, "Staff Room", "17:00", "17:04", "I was in the Staff Room during that period."],
+      [7553, 3, "Security Desk", "16:49", "17:04", "I was in the Security Desk during that period."],
+      [7554, 4, "Dispatch Office", "16:49", "17:04", "I was in the Dispatch Office during that period."],
+      [7555, 5, "Calibration Room", "16:49", "17:04", "I was in the Calibration Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Tidal Sensor",
+    "difficulty": "Experienced",
+    "sequence": 16,
+    "brief": "The Research Pier reported that its tidal sensor went missing from the Wet Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Wet Lab",
+    "start": "12:33",
+    "end": "12:43",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Tara Joshi", "Duty officer"],
+      [2, "Diya Roy", "Technician"],
+      [3, "Aman Patel", "Records clerk"],
+      [4, "Ravi Sen", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [7601, 1, "Dispatch Office", "IN", "12:32"],
+      [7602, 5, "Wet Lab", "IN", "12:33"],
+      [7603, 2, "Security Desk", "IN", "12:33"],
+      [7604, 4, "Loading Bay", "IN", "12:34"],
+      [7605, 1, "Wet Lab", "IN", "12:40"],
+      [7606, 2, "Security Desk", "OUT", "12:42"],
+      [7607, 3, "Wet Lab", "OUT", "12:43"],
+      [7608, 5, "Wet Lab", "OUT", "12:43"],
+      [7609, 1, "Wet Lab", "OUT", "12:43"],
+      [7610, 4, "Loading Bay", "OUT", "12:43"],
+      [7611, 3, "Wet Lab", "IN", "12:44"]
+    ],
+    "statements": [
+      [7651, 1, "Dispatch Office", "12:30", "12:48", "I was in the Dispatch Office during that period."],
+      [7652, 2, "Security Desk", "12:30", "12:48", "I was in the Security Desk during that period."],
+      [7653, 3, "Staff Room", "12:44", "12:48", "I was in the Staff Room during that period."],
+      [7654, 4, "Loading Bay", "12:30", "12:48", "I was in the Loading Bay during that period."],
+      [7655, 5, "Wet Lab", "12:30", "12:48", "I was in the Wet Lab during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Current Meter",
+    "difficulty": "Experienced",
+    "sequence": 17,
+    "brief": "The Research Pier reported that its current meter went missing from the Wet Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Wet Lab",
+    "start": "07:01",
+    "end": "07:12",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Maya Iyer", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Priya Rao", "Records clerk"],
+      [4, "Neil Shah", "Contractor"],
+      [5, "Ravi Sen", "Supervisor"]
+    ],
+    "access_logs": [
+      [7701, 2, "Dispatch Office", "IN", "07:00"],
+      [7702, 2, "Wet Lab", "IN", "07:01"],
+      [7703, 3, "Wet Lab", "IN", "07:01"],
+      [7704, 4, "Security Desk", "IN", "07:01"],
+      [7705, 1, "Loading Bay", "IN", "07:02"],
+      [7706, 4, "Security Desk", "OUT", "07:11"],
+      [7707, 5, "Wet Lab", "OUT", "07:12"],
+      [7708, 3, "Wet Lab", "OUT", "07:12"],
+      [7709, 2, "Wet Lab", "OUT", "07:12"],
+      [7710, 1, "Loading Bay", "OUT", "07:12"],
+      [7711, 5, "Wet Lab", "IN", "07:13"]
+    ],
+    "statements": [
+      [7751, 1, "Loading Bay", "06:58", "07:17", "I was in the Loading Bay during that period."],
+      [7752, 2, "Dispatch Office", "06:58", "07:17", "I was in the Dispatch Office during that period."],
+      [7753, 3, "Wet Lab", "06:58", "07:17", "I was in the Wet Lab during that period."],
+      [7754, 4, "Security Desk", "06:58", "07:17", "I was in the Security Desk during that period."],
+      [7755, 5, "Staff Room", "07:13", "07:17", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Plankton Sample",
+    "difficulty": "Experienced",
+    "sequence": 18,
+    "brief": "The Research Pier reported that its plankton sample went missing from the Wet Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Wet Lab",
+    "start": "16:28",
+    "end": "16:39",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Zoya Ali", "Duty officer"],
+      [2, "Diya Roy", "Technician"],
+      [3, "Vikram Das", "Records clerk"],
+      [4, "Isha Menon", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [7801, 1, "Dispatch Office", "IN", "16:27"],
+      [7802, 1, "Wet Lab", "IN", "16:28"],
+      [7803, 4, "Wet Lab", "IN", "16:28"],
+      [7804, 2, "Security Desk", "IN", "16:28"],
+      [7805, 5, "Loading Bay", "IN", "16:29"],
+      [7806, 2, "Security Desk", "OUT", "16:38"],
+      [7807, 3, "Wet Lab", "OUT", "16:39"],
+      [7808, 4, "Wet Lab", "OUT", "16:39"],
+      [7809, 1, "Wet Lab", "OUT", "16:39"],
+      [7810, 5, "Loading Bay", "OUT", "16:39"],
+      [7811, 3, "Wet Lab", "IN", "16:40"]
+    ],
+    "statements": [
+      [7851, 1, "Dispatch Office", "16:25", "16:44", "I was in the Dispatch Office during that period."],
+      [7852, 2, "Security Desk", "16:25", "16:44", "I was in the Security Desk during that period."],
+      [7853, 3, "Staff Room", "16:40", "16:44", "I was in the Staff Room during that period."],
+      [7854, 4, "Wet Lab", "16:25", "16:44", "I was in the Wet Lab during that period."],
+      [7855, 5, "Loading Bay", "16:25", "16:44", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Dive Slate",
+    "difficulty": "Experienced",
+    "sequence": 19,
+    "brief": "The Research Pier reported that its dive slate went missing from the Wet Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Wet Lab",
+    "start": "12:01",
+    "end": "12:13",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Ravi Sen", "Records clerk"],
+      [4, "Tara Joshi", "Contractor"],
+      [5, "Kavya Bose", "Supervisor"]
+    ],
+    "access_logs": [
+      [7901, 2, "Dispatch Office", "IN", "12:00"],
+      [7902, 4, "Wet Lab", "IN", "12:01"],
+      [7903, 5, "Security Desk", "IN", "12:01"],
+      [7904, 3, "Loading Bay", "IN", "12:02"],
+      [7905, 2, "Wet Lab", "IN", "12:12"],
+      [7906, 5, "Security Desk", "OUT", "12:12"],
+      [7907, 1, "Wet Lab", "OUT", "12:13"],
+      [7908, 4, "Wet Lab", "OUT", "12:13"],
+      [7909, 2, "Wet Lab", "OUT", "12:13"],
+      [7910, 3, "Loading Bay", "OUT", "12:13"],
+      [7911, 1, "Wet Lab", "IN", "12:14"]
+    ],
+    "statements": [
+      [7951, 1, "Staff Room", "12:14", "12:18", "I was in the Staff Room during that period."],
+      [7952, 2, "Dispatch Office", "11:58", "12:18", "I was in the Dispatch Office during that period."],
+      [7953, 3, "Loading Bay", "11:58", "12:18", "I was in the Loading Bay during that period."],
+      [7954, 4, "Wet Lab", "11:58", "12:18", "I was in the Wet Lab during that period."],
+      [7955, 5, "Security Desk", "11:58", "12:18", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Salinity Probe",
+    "difficulty": "Experienced",
+    "sequence": 20,
+    "brief": "The Research Pier reported that its salinity probe went missing from the Wet Lab. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Wet Lab",
+    "start": "20:15",
+    "end": "20:24",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Diya Roy", "Duty officer"],
+      [2, "Ravi Sen", "Technician"],
+      [3, "Anika Mehta", "Records clerk"],
+      [4, "Maya Iyer", "Contractor"],
+      [5, "Priya Rao", "Supervisor"]
+    ],
+    "access_logs": [
+      [8001, 5, "Dispatch Office", "IN", "20:14"],
+      [8002, 4, "Wet Lab", "IN", "20:15"],
+      [8003, 1, "Security Desk", "IN", "20:15"],
+      [8004, 5, "Wet Lab", "IN", "20:16"],
+      [8005, 2, "Loading Bay", "IN", "20:16"],
+      [8006, 1, "Security Desk", "OUT", "20:23"],
+      [8007, 3, "Wet Lab", "OUT", "20:24"],
+      [8008, 4, "Wet Lab", "OUT", "20:24"],
+      [8009, 5, "Wet Lab", "OUT", "20:24"],
+      [8010, 2, "Loading Bay", "OUT", "20:24"],
+      [8011, 3, "Wet Lab", "IN", "20:25"]
+    ],
+    "statements": [
+      [8051, 1, "Security Desk", "20:12", "20:29", "I was in the Security Desk during that period."],
+      [8052, 2, "Loading Bay", "20:12", "20:29", "I was in the Loading Bay during that period."],
+      [8053, 3, "Staff Room", "20:25", "20:29", "I was in the Staff Room during that period."],
+      [8054, 4, "Wet Lab", "20:12", "20:29", "I was in the Wet Lab during that period."],
+      [8055, 5, "Dispatch Office", "20:12", "20:29", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Pigment Box",
+    "difficulty": "Experienced",
+    "sequence": 21,
+    "brief": "The Conservation Center reported that its pigment box went missing from the Treatment Studio. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Treatment Studio",
+    "start": "06:15",
+    "end": "06:26",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Priya Rao", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Neil Shah", "Records clerk"],
+      [4, "Farah Khan", "Contractor"],
+      [5, "Kavya Bose", "Supervisor"]
+    ],
+    "access_logs": [
+      [8101, 2, "Dispatch Office", "IN", "06:14"],
+      [8102, 4, "Treatment Studio", "IN", "06:15"],
+      [8103, 1, "Security Desk", "IN", "06:15"],
+      [8104, 5, "Loading Bay", "IN", "06:16"],
+      [8105, 2, "Treatment Studio", "IN", "06:19"],
+      [8106, 1, "Security Desk", "OUT", "06:25"],
+      [8107, 3, "Treatment Studio", "OUT", "06:26"],
+      [8108, 4, "Treatment Studio", "OUT", "06:26"],
+      [8109, 2, "Treatment Studio", "OUT", "06:26"],
+      [8110, 5, "Loading Bay", "OUT", "06:26"],
+      [8111, 3, "Treatment Studio", "IN", "06:27"]
+    ],
+    "statements": [
+      [8151, 1, "Security Desk", "06:12", "06:31", "I was in the Security Desk during that period."],
+      [8152, 2, "Dispatch Office", "06:12", "06:31", "I was in the Dispatch Office during that period."],
+      [8153, 3, "Staff Room", "06:27", "06:31", "I was in the Staff Room during that period."],
+      [8154, 4, "Treatment Studio", "06:12", "06:31", "I was in the Treatment Studio during that period."],
+      [8155, 5, "Loading Bay", "06:12", "06:31", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Textile Fragment",
+    "difficulty": "Experienced",
+    "sequence": 22,
+    "brief": "The Conservation Center reported that its textile fragment went missing from the Treatment Studio. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Treatment Studio",
+    "start": "18:27",
+    "end": "18:35",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Ravi Sen", "Duty officer"],
+      [2, "Isha Menon", "Technician"],
+      [3, "Arun Nair", "Records clerk"],
+      [4, "Neil Shah", "Contractor"],
+      [5, "Kavya Bose", "Supervisor"]
+    ],
+    "access_logs": [
+      [8201, 2, "Dispatch Office", "IN", "18:26"],
+      [8202, 4, "Treatment Studio", "IN", "18:27"],
+      [8203, 5, "Security Desk", "IN", "18:27"],
+      [8204, 1, "Loading Bay", "IN", "18:28"],
+      [8205, 2, "Treatment Studio", "IN", "18:32"],
+      [8206, 5, "Security Desk", "OUT", "18:34"],
+      [8207, 3, "Treatment Studio", "OUT", "18:35"],
+      [8208, 4, "Treatment Studio", "OUT", "18:35"],
+      [8209, 2, "Treatment Studio", "OUT", "18:35"],
+      [8210, 1, "Loading Bay", "OUT", "18:35"],
+      [8211, 3, "Treatment Studio", "IN", "18:36"]
+    ],
+    "statements": [
+      [8251, 1, "Loading Bay", "18:24", "18:40", "I was in the Loading Bay during that period."],
+      [8252, 2, "Dispatch Office", "18:24", "18:40", "I was in the Dispatch Office during that period."],
+      [8253, 3, "Staff Room", "18:36", "18:40", "I was in the Staff Room during that period."],
+      [8254, 4, "Treatment Studio", "18:24", "18:40", "I was in the Treatment Studio during that period."],
+      [8255, 5, "Security Desk", "18:24", "18:40", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Condition Report",
+    "difficulty": "Experienced",
+    "sequence": 23,
+    "brief": "The Conservation Center reported that its condition report went missing from the Treatment Studio. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Treatment Studio",
+    "start": "13:04",
+    "end": "13:15",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Ravi Sen", "Technician"],
+      [3, "Zoya Ali", "Records clerk"],
+      [4, "Aman Patel", "Contractor"],
+      [5, "Vikram Das", "Supervisor"]
+    ],
+    "access_logs": [
+      [8301, 1, "Dispatch Office", "IN", "13:03"],
+      [8302, 5, "Treatment Studio", "IN", "13:04"],
+      [8303, 2, "Security Desk", "IN", "13:04"],
+      [8304, 4, "Loading Bay", "IN", "13:05"],
+      [8305, 1, "Treatment Studio", "IN", "13:06"],
+      [8306, 2, "Security Desk", "OUT", "13:14"],
+      [8307, 3, "Treatment Studio", "OUT", "13:15"],
+      [8308, 5, "Treatment Studio", "OUT", "13:15"],
+      [8309, 1, "Treatment Studio", "OUT", "13:15"],
+      [8310, 4, "Loading Bay", "OUT", "13:15"],
+      [8311, 3, "Treatment Studio", "IN", "13:16"]
+    ],
+    "statements": [
+      [8351, 1, "Dispatch Office", "13:01", "13:20", "I was in the Dispatch Office during that period."],
+      [8352, 2, "Security Desk", "13:01", "13:20", "I was in the Security Desk during that period."],
+      [8353, 3, "Staff Room", "13:16", "13:20", "I was in the Staff Room during that period."],
+      [8354, 4, "Loading Bay", "13:01", "13:20", "I was in the Loading Bay during that period."],
+      [8355, 5, "Treatment Studio", "13:01", "13:20", "I was in the Treatment Studio during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Restoration Brush",
+    "difficulty": "Experienced",
+    "sequence": 24,
+    "brief": "The Conservation Center reported that its restoration brush went missing from the Treatment Studio. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Treatment Studio",
+    "start": "15:22",
+    "end": "15:28",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kabir Sethi", "Duty officer"],
+      [2, "Zoya Ali", "Technician"],
+      [3, "Vikram Das", "Records clerk"],
+      [4, "Kavya Bose", "Contractor"],
+      [5, "Maya Iyer", "Supervisor"]
+    ],
+    "access_logs": [
+      [8401, 4, "Dispatch Office", "IN", "15:21"],
+      [8402, 1, "Treatment Studio", "IN", "15:22"],
+      [8403, 2, "Security Desk", "IN", "15:22"],
+      [8404, 5, "Loading Bay", "IN", "15:23"],
+      [8405, 4, "Treatment Studio", "IN", "15:24"],
+      [8406, 2, "Security Desk", "OUT", "15:27"],
+      [8407, 3, "Treatment Studio", "OUT", "15:28"],
+      [8408, 1, "Treatment Studio", "OUT", "15:28"],
+      [8409, 4, "Treatment Studio", "OUT", "15:28"],
+      [8410, 5, "Loading Bay", "OUT", "15:28"],
+      [8411, 3, "Treatment Studio", "IN", "15:29"]
+    ],
+    "statements": [
+      [8451, 1, "Treatment Studio", "15:19", "15:33", "I was in the Treatment Studio during that period."],
+      [8452, 2, "Security Desk", "15:19", "15:33", "I was in the Security Desk during that period."],
+      [8453, 3, "Staff Room", "15:29", "15:33", "I was in the Staff Room during that period."],
+      [8454, 4, "Dispatch Office", "15:19", "15:33", "I was in the Dispatch Office during that period."],
+      [8455, 5, "Loading Bay", "15:19", "15:33", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Varnish Sample",
+    "difficulty": "Experienced",
+    "sequence": 25,
+    "brief": "The Conservation Center reported that its varnish sample went missing from the Treatment Studio. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Treatment Studio",
+    "start": "16:26",
+    "end": "16:31",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Neil Shah", "Duty officer"],
+      [2, "Arun Nair", "Technician"],
+      [3, "Farah Khan", "Records clerk"],
+      [4, "Tara Joshi", "Contractor"],
+      [5, "Aman Patel", "Supervisor"]
+    ],
+    "access_logs": [
+      [8501, 4, "Dispatch Office", "IN", "16:25"],
+      [8502, 2, "Treatment Studio", "IN", "16:26"],
+      [8503, 3, "Security Desk", "IN", "16:26"],
+      [8504, 5, "Loading Bay", "IN", "16:27"],
+      [8505, 4, "Treatment Studio", "IN", "16:28"],
+      [8506, 3, "Security Desk", "OUT", "16:30"],
+      [8507, 1, "Treatment Studio", "OUT", "16:31"],
+      [8508, 2, "Treatment Studio", "OUT", "16:31"],
+      [8509, 4, "Treatment Studio", "OUT", "16:31"],
+      [8510, 5, "Loading Bay", "OUT", "16:31"],
+      [8511, 1, "Treatment Studio", "IN", "16:32"]
+    ],
+    "statements": [
+      [8551, 1, "Staff Room", "16:32", "16:36", "I was in the Staff Room during that period."],
+      [8552, 2, "Treatment Studio", "16:23", "16:36", "I was in the Treatment Studio during that period."],
+      [8553, 3, "Security Desk", "16:23", "16:36", "I was in the Security Desk during that period."],
+      [8554, 4, "Dispatch Office", "16:23", "16:36", "I was in the Dispatch Office during that period."],
+      [8555, 5, "Loading Bay", "16:23", "16:36", "I was in the Loading Bay during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Aerial Contact Sheet",
+    "difficulty": "Experienced",
+    "sequence": 26,
+    "brief": "The Mapping Office reported that its aerial contact sheet went missing from the Survey Cabinet. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Survey Cabinet",
+    "start": "16:40",
+    "end": "16:51",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Diya Roy", "Duty officer"],
+      [2, "Farah Khan", "Technician"],
+      [3, "Zoya Ali", "Records clerk"],
+      [4, "Vikram Das", "Contractor"],
+      [5, "Isha Menon", "Supervisor"]
+    ],
+    "access_logs": [
+      [8601, 2, "Dispatch Office", "IN", "16:39"],
+      [8602, 3, "Survey Cabinet", "IN", "16:40"],
+      [8603, 4, "Security Desk", "IN", "16:40"],
+      [8604, 1, "Loading Bay", "IN", "16:41"],
+      [8605, 2, "Survey Cabinet", "IN", "16:44"],
+      [8606, 4, "Security Desk", "OUT", "16:50"],
+      [8607, 5, "Survey Cabinet", "OUT", "16:51"],
+      [8608, 3, "Survey Cabinet", "OUT", "16:51"],
+      [8609, 2, "Survey Cabinet", "OUT", "16:51"],
+      [8610, 1, "Loading Bay", "OUT", "16:51"],
+      [8611, 5, "Survey Cabinet", "IN", "16:52"]
+    ],
+    "statements": [
+      [8651, 1, "Loading Bay", "16:37", "16:56", "I was in the Loading Bay during that period."],
+      [8652, 2, "Dispatch Office", "16:37", "16:56", "I was in the Dispatch Office during that period."],
+      [8653, 3, "Survey Cabinet", "16:37", "16:56", "I was in the Survey Cabinet during that period."],
+      [8654, 4, "Security Desk", "16:37", "16:56", "I was in the Security Desk during that period."],
+      [8655, 5, "Staff Room", "16:52", "16:56", "I was in the Staff Room during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Benchmark Register",
+    "difficulty": "Experienced",
+    "sequence": 27,
+    "brief": "The Mapping Office reported that its benchmark register went missing from the Survey Cabinet. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Survey Cabinet",
+    "start": "13:14",
+    "end": "13:24",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Aman Patel", "Duty officer"],
+      [2, "Farah Khan", "Technician"],
+      [3, "Priya Rao", "Records clerk"],
+      [4, "Kavya Bose", "Contractor"],
+      [5, "Isha Menon", "Supervisor"]
+    ],
+    "access_logs": [
+      [8701, 4, "Dispatch Office", "IN", "13:13"],
+      [8702, 2, "Survey Cabinet", "IN", "13:14"],
+      [8703, 5, "Security Desk", "IN", "13:14"],
+      [8704, 1, "Loading Bay", "IN", "13:15"],
+      [8705, 4, "Survey Cabinet", "IN", "13:22"],
+      [8706, 5, "Security Desk", "OUT", "13:23"],
+      [8707, 3, "Survey Cabinet", "OUT", "13:24"],
+      [8708, 2, "Survey Cabinet", "OUT", "13:24"],
+      [8709, 4, "Survey Cabinet", "OUT", "13:24"],
+      [8710, 1, "Loading Bay", "OUT", "13:24"],
+      [8711, 3, "Survey Cabinet", "IN", "13:25"]
+    ],
+    "statements": [
+      [8751, 1, "Loading Bay", "13:11", "13:29", "I was in the Loading Bay during that period."],
+      [8752, 2, "Survey Cabinet", "13:11", "13:29", "I was in the Survey Cabinet during that period."],
+      [8753, 3, "Staff Room", "13:25", "13:29", "I was in the Staff Room during that period."],
+      [8754, 4, "Dispatch Office", "13:11", "13:29", "I was in the Dispatch Office during that period."],
+      [8755, 5, "Security Desk", "13:11", "13:29", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Survey Prism",
+    "difficulty": "Experienced",
+    "sequence": 28,
+    "brief": "The Mapping Office reported that its survey prism went missing from the Survey Cabinet. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Survey Cabinet",
+    "start": "16:47",
+    "end": "16:58",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Vikram Das", "Duty officer"],
+      [2, "Neil Shah", "Technician"],
+      [3, "Arun Nair", "Records clerk"],
+      [4, "Maya Iyer", "Contractor"],
+      [5, "Anika Mehta", "Supervisor"]
+    ],
+    "access_logs": [
+      [8801, 5, "Dispatch Office", "IN", "16:46"],
+      [8802, 2, "Survey Cabinet", "IN", "16:47"],
+      [8803, 4, "Security Desk", "IN", "16:47"],
+      [8804, 3, "Loading Bay", "IN", "16:48"],
+      [8805, 5, "Survey Cabinet", "IN", "16:56"],
+      [8806, 4, "Security Desk", "OUT", "16:57"],
+      [8807, 1, "Survey Cabinet", "OUT", "16:58"],
+      [8808, 2, "Survey Cabinet", "OUT", "16:58"],
+      [8809, 5, "Survey Cabinet", "OUT", "16:58"],
+      [8810, 3, "Loading Bay", "OUT", "16:58"],
+      [8811, 1, "Survey Cabinet", "IN", "16:59"]
+    ],
+    "statements": [
+      [8851, 1, "Staff Room", "16:59", "17:03", "I was in the Staff Room during that period."],
+      [8852, 2, "Survey Cabinet", "16:44", "17:03", "I was in the Survey Cabinet during that period."],
+      [8853, 3, "Loading Bay", "16:44", "17:03", "I was in the Loading Bay during that period."],
+      [8854, 4, "Security Desk", "16:44", "17:03", "I was in the Security Desk during that period."],
+      [8855, 5, "Dispatch Office", "16:44", "17:03", "I was in the Dispatch Office during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Contour Plate",
+    "difficulty": "Experienced",
+    "sequence": 29,
+    "brief": "The Mapping Office reported that its contour plate went missing from the Survey Cabinet. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Survey Cabinet",
+    "start": "10:38",
+    "end": "10:49",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Aman Patel", "Duty officer"],
+      [2, "Maya Iyer", "Technician"],
+      [3, "Kavya Bose", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Farah Khan", "Supervisor"]
+    ],
+    "access_logs": [
+      [8901, 4, "Dispatch Office", "IN", "10:37"],
+      [8902, 2, "Survey Cabinet", "IN", "10:38"],
+      [8903, 5, "Security Desk", "IN", "10:38"],
+      [8904, 1, "Loading Bay", "IN", "10:39"],
+      [8905, 4, "Survey Cabinet", "IN", "10:45"],
+      [8906, 5, "Security Desk", "OUT", "10:48"],
+      [8907, 3, "Survey Cabinet", "OUT", "10:49"],
+      [8908, 2, "Survey Cabinet", "OUT", "10:49"],
+      [8909, 4, "Survey Cabinet", "OUT", "10:49"],
+      [8910, 1, "Loading Bay", "OUT", "10:49"],
+      [8911, 3, "Survey Cabinet", "IN", "10:50"]
+    ],
+    "statements": [
+      [8951, 1, "Loading Bay", "10:35", "10:54", "I was in the Loading Bay during that period."],
+      [8952, 2, "Survey Cabinet", "10:35", "10:54", "I was in the Survey Cabinet during that period."],
+      [8953, 3, "Staff Room", "10:50", "10:54", "I was in the Staff Room during that period."],
+      [8954, 4, "Dispatch Office", "10:35", "10:54", "I was in the Dispatch Office during that period."],
+      [8955, 5, "Security Desk", "10:35", "10:54", "I was in the Security Desk during that period."]
+    ]
+  },
+  {
+    "title": "The Missing Field Notebook",
+    "difficulty": "Experienced",
+    "sequence": 30,
+    "brief": "The Mapping Office reported that its field notebook went missing from the Survey Cabinet. Use the incident window below. A swipe contradicts a statement only if the swipe falls within both the incident window and the statement window, and the two locations differ.",
+    "location": "Survey Cabinet",
+    "start": "11:18",
+    "end": "11:28",
+    "hints": [
+      "Use WHERE to narrow the logs. BETWEEN includes both endpoints.",
+      "Use suspect_id to connect a swipe to its statement. The swipe has to occur during that statement.",
+      "Compare location with claimed_location, then look up the suspect name using suspects.id."
+    ],
+    "suspects": [
+      [1, "Kavya Bose", "Duty officer"],
+      [2, "Aman Patel", "Technician"],
+      [3, "Vikram Das", "Records clerk"],
+      [4, "Kabir Sethi", "Contractor"],
+      [5, "Neil Shah", "Supervisor"]
+    ],
+    "access_logs": [
+      [9001, 3, "Dispatch Office", "IN", "11:17"],
+      [9002, 1, "Survey Cabinet", "IN", "11:18"],
+      [9003, 2, "Security Desk", "IN", "11:18"],
+      [9004, 4, "Loading Bay", "IN", "11:19"],
+      [9005, 3, "Survey Cabinet", "IN", "11:26"],
+      [9006, 2, "Security Desk", "OUT", "11:27"],
+      [9007, 5, "Survey Cabinet", "OUT", "11:28"],
+      [9008, 1, "Survey Cabinet", "OUT", "11:28"],
+      [9009, 3, "Survey Cabinet", "OUT", "11:28"],
+      [9010, 4, "Loading Bay", "OUT", "11:28"],
+      [9011, 5, "Survey Cabinet", "IN", "11:29"]
+    ],
+    "statements": [
+      [9051, 1, "Survey Cabinet", "11:15", "11:33", "I was in the Survey Cabinet during that period."],
+      [9052, 2, "Security Desk", "11:15", "11:33", "I was in the Security Desk during that period."],
+      [9053, 3, "Dispatch Office", "11:15", "11:33", "I was in the Dispatch Office during that period."],
+      [9054, 4, "Loading Bay", "11:15", "11:33", "I was in the Loading Bay during that period."],
+      [9055, 5, "Staff Room", "11:29", "11:33", "I was in the Staff Room during that period."]
+    ]
+  }
+]
